@@ -89,7 +89,10 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
 .touch-only { display: none; } body.touch .touch-only { display: block; }
 
 #campNote { opacity: .85; font-size: 13px; color: #f0c850; align-self: center; }
-#camp { max-width: 340px; }
+#campBtns { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+#campBtns button { display: flex; flex-direction: column; align-items: center; min-width: 150px; min-height: 48px; padding: 6px 10px; font-size: 14px; background: rgba(20, 26, 16, .85); color: #eee; border: 2px solid #5a6440; border-radius: 6px; cursor: pointer; }
+#campBtns button small { color: #f0c850; font-size: 12px; }
+#campBtns button.on { border-color: #f0c850; background: rgba(90, 80, 30, .9); }
 
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,9 +115,9 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
   <div id="stage"><div id="info"></div></div>
   <div id="tanks"></div>
   <div class="opts campaign">
-    <label>Chiến dịch
-      <select id="camp"></select>
-    </label>
+    <b>Chiến dịch</b>
+    <select id="camp" class="hidden"></select>
+    <div id="campBtns"></div>
     <span id="campNote"></span>
   </div>
   <div class="opts">
@@ -4284,7 +4287,7 @@ const HUD = (() => {
     $("keyhelp").classList.toggle("hidden", !(showKeys && mode === "play"));
   }
 
-  // ---------- chiến dịch: các màn đặt sẵn, thắng màn trước mới mở màn sau ----------
+  // ---------- chiến dịch: các màn đặt sẵn, chọn màn nào cũng được, thắng thì ghi sao ----------
   const LEVELS = [
     ["Cửa ngõ đồng bằng", "Hạ hết 3 xe địch giữa đồng trống.", { map: "plain", weather: "0", tod: "0", task: "0", size: "3", diff: "0" }],
     ["Giữ làng", "Trụ qua 5 đợt tấn công vào làng.", { map: "country", weather: "0", tod: "0", task: "1", size: "3", diff: "0" }],
@@ -4302,18 +4305,25 @@ const HUD = (() => {
   function campList() {
     const now = $("camp").value || "0";
     $("camp").innerHTML = '<option value="0">— Trận tự chọn —</option>' + LEVELS.map(([name], i) =>
-      `<option value="${i + 1}"${i && !stars[i - 1] ? " disabled" : ""}>Màn ${i + 1}: ${name}${stars[i] ? " " + "★".repeat(stars[i]) : i && !stars[i - 1] ? " (khoá)" : ""}</option>`).join("");
+      `<option value="${i + 1}">Màn ${i + 1}: ${name}</option>`).join("");
     $("camp").value = now;
+    // nút bấm thay danh sách thả xuống: trên iPhone danh sách khó chọn
+    $("campBtns").innerHTML = LEVELS.map(([name], i) =>
+      `<button type="button" data-level="${i + 1}">${i + 1}. ${name}<small>${stars[i] ? "★".repeat(stars[i]) : "chưa thắng"}</small></button>`).join("");
   }
   function campPick(i) {
     $("camp").value = String(i + 1);
+    for (const b of $("campBtns").children) b.classList.toggle("on", +b.dataset.level === i + 1);
     const l = LEVELS[i];
     if (l) for (const k in l[2]) $(k).value = l[2][k];
     $("campNote").textContent = l ? l[1] : `Đã thắng ${stars.filter(Boolean).length}/${LEVELS.length} màn`;
   }
   campList();
   campPick(-1);
-  $("camp").addEventListener("change", () => campPick(level()));
+  $("campBtns").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) campPick(+b.dataset.level - 1 === level() ? -1 : +b.dataset.level - 1); // bấm lại để bỏ chọn
+  });
   // tự đổi thiết lập thì không còn tính là màn chiến dịch
   for (const k of ["map", "weather", "tod", "task", "size", "diff"]) $(k).addEventListener("change", () => campPick(-1));
   function campResult(win, got) {
@@ -4323,9 +4333,10 @@ const HUD = (() => {
     stars[i] = Math.max(stars[i] || 0, got);
     try { localStorage.setItem(CAMP, JSON.stringify(stars)); } catch (e) { /* trình duyệt chặn lưu */ }
     campList();
+    campPick(i);
     if (i + 1 >= LEVELS.length) return "\nBẠN ĐÃ HOÀN THÀNH CHIẾN DỊCH!";
     $("next").classList.remove("hidden");
-    return `\nĐã mở màn ${i + 2}: ${LEVELS[i + 1][0]}`;
+    return `\nTiếp theo, màn ${i + 2}: ${LEVELS[i + 1][0]}`;
   }
 
   function lock() {
