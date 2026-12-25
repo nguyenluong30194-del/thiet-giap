@@ -88,6 +88,9 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
 }
 .touch-only { display: none; } body.touch .touch-only { display: block; }
 
+#campNote { opacity: .85; font-size: 13px; color: #f0c850; align-self: center; }
+#camp { max-width: 340px; }
+
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -108,6 +111,12 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
   <p class="sub">Đấu tăng Nga – Mỹ – NATO, ngắm bắn qua kính pháo thủ</p>
   <div id="stage"><div id="info"></div></div>
   <div id="tanks"></div>
+  <div class="opts campaign">
+    <label>Chiến dịch
+      <select id="camp"></select>
+    </label>
+    <span id="campNote"></span>
+  </div>
   <div class="opts">
     <label>Địa hình
       <select id="map"><option value="country" selected>Đồng quê</option><option value="plain">Đồng bằng</option><option value="mountain">Đồi núi</option><option value="snow">Băng tuyết</option><option value="desert">Sa mạc</option><option value="forest">Rừng rậm</option><option value="random">Ngẫu nhiên</option></select>
@@ -179,6 +188,7 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
 <div id="end" class="overlay hidden">
   <h2 id="endTitle"></h2>
   <p id="endText"></p>
+  <button id="next" class="hidden">Màn tiếp theo</button>
   <button id="again">Đánh lại</button>
   <button class="toMenu">Về menu</button>
 </div>
@@ -4274,6 +4284,50 @@ const HUD = (() => {
     $("keyhelp").classList.toggle("hidden", !(showKeys && mode === "play"));
   }
 
+  // ---------- chiến dịch: các màn đặt sẵn, thắng màn trước mới mở màn sau ----------
+  const LEVELS = [
+    ["Cửa ngõ đồng bằng", "Hạ hết 3 xe địch giữa đồng trống.", { map: "plain", weather: "0", tod: "0", task: "0", size: "3", diff: "0" }],
+    ["Giữ làng", "Trụ qua 5 đợt tấn công vào làng.", { map: "country", weather: "0", tod: "0", task: "1", size: "3", diff: "0" }],
+    ["Đột kích hậu cần", "Phá 6 mục tiêu trên sa mạc trong 7 phút.", { map: "desert", weather: "0", tod: "0", task: "4", size: "5", diff: "1" }],
+    ["Phục kích trong rừng", "Sương mù dày, địch ở rất gần mới thấy.", { map: "forest", weather: "2", tod: "0", task: "0", size: "5", diff: "1" }],
+    ["Ngã ba trong mưa", "Giành ba cứ điểm khi trời mưa.", { map: "country", weather: "1", tod: "0", task: "2", size: "5", diff: "1" }],
+    ["Đêm băng giá", "Đánh đêm trên tuyết, dùng kính hồng ngoại.", { map: "snow", weather: "0", tod: "1", task: "0", size: "5", diff: "1" }],
+    ["Chốt giữ đèo núi", "Năm đợt địch tinh nhuệ.", { map: "mountain", weather: "0", tod: "0", task: "1", size: "5", diff: "2" }],
+    ["Trận quyết định", "Đêm mưa, mỗi bên 7 xe, giành cứ điểm.", { map: "plain", weather: "1", tod: "1", task: "2", size: "7", diff: "2" }],
+  ];
+  const CAMP = "thietgiap.chiendich";
+  let stars = []; // số sao từng màn đã thắng
+  try { stars = JSON.parse(localStorage.getItem(CAMP)) || []; } catch (e) { /* chưa có */ }
+  const level = () => +$("camp").value - 1;
+  function campList() {
+    const now = $("camp").value || "0";
+    $("camp").innerHTML = '<option value="0">— Trận tự chọn —</option>' + LEVELS.map(([name], i) =>
+      `<option value="${i + 1}"${i && !stars[i - 1] ? " disabled" : ""}>Màn ${i + 1}: ${name}${stars[i] ? " " + "★".repeat(stars[i]) : i && !stars[i - 1] ? " (khoá)" : ""}</option>`).join("");
+    $("camp").value = now;
+  }
+  function campPick(i) {
+    $("camp").value = String(i + 1);
+    const l = LEVELS[i];
+    if (l) for (const k in l[2]) $(k).value = l[2][k];
+    $("campNote").textContent = l ? l[1] : `Đã thắng ${stars.filter(Boolean).length}/${LEVELS.length} màn`;
+  }
+  campList();
+  campPick(-1);
+  $("camp").addEventListener("change", () => campPick(level()));
+  // tự đổi thiết lập thì không còn tính là màn chiến dịch
+  for (const k of ["map", "weather", "tod", "task", "size", "diff"]) $(k).addEventListener("change", () => campPick(-1));
+  function campResult(win, got) {
+    const i = level();
+    $("next").classList.add("hidden");
+    if (i < 0 || !win) return "";
+    stars[i] = Math.max(stars[i] || 0, got);
+    try { localStorage.setItem(CAMP, JSON.stringify(stars)); } catch (e) { /* trình duyệt chặn lưu */ }
+    campList();
+    if (i + 1 >= LEVELS.length) return "\nBẠN ĐÃ HOÀN THÀNH CHIẾN DỊCH!";
+    $("next").classList.remove("hidden");
+    return `\nĐã mở màn ${i + 2}: ${LEVELS[i + 1][0]}`;
+  }
+
   function lock() {
     if (window.TOUCH) return; // điện thoại không có chuột để khoá
     try { const r = glc.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* trình duyệt không cho khoá chuột */ }
@@ -4337,6 +4391,7 @@ const HUD = (() => {
   };
   $("quit").onclick = () => window.close();
   $("again").onclick = start;
+  $("next").onclick = () => { campPick(level() + 1); start(); };
   $("resume").onclick = () => pause(false);
   document.querySelectorAll(".toMenu").forEach(b => b.onclick = toMenu);
 
@@ -4566,6 +4621,14 @@ const HUD = (() => {
     Sound.drizzle($("weather").value === "1");
 
     let target;
+    if (window.TOUCH && view.sight && !p.def.classic && !S.real) { // điện thoại khó bấm nhiều nút: tâm đè lên xe địch là tự đo xa
+      const o = Battle.sightPos(p), d = V.dir(view.sYaw, view.sPitch);
+      for (const t of S.tanks) {
+        if (t.team === p.team || t.dead) continue;
+        const to = V.sub([t.x, t.y + 1.6, t.z], o), k = V.dot(to, d);
+        if (k > 0 && V.len(V.sub(to, V.mul(d, k))) < 3.5 && !Battle.smoked(o, d, k) && World.raycast(o, d, k - 5) === null) { view.range = k; view.lased = true; view.lockTarget = t; break; }
+      }
+    }
     if (view.sight) {
       // kính ổn định: chỉ xoay nhanh bằng tốc độ tháp pháo
       const rate = p.def.traverse * DEG * (p.gunDmg > 0 ? .25 : 1) * dt;
@@ -4771,8 +4834,9 @@ const HUD = (() => {
     document.exitPointerLock();
     const s = S.stats;
     $("endTitle").textContent = S.points ? (S.over.win ? "CHIẾN THẮNG" : "THẤT BẠI — HẾT ĐIỂM QUÂN") : S.endless ? `SINH TỒN — TỚI ĐỢT ${S.wave}` : S.goals && !S.player.dead && !S.over.win ? "HẾT GIỜ" : S.over.win ? (S.wave ? "GIỮ VỮNG TRẬN ĐỊA" : "CHIẾN THẮNG") : "XE CỦA BẠN BỊ TIÊU DIỆT";
-    const stars = S.over.win ? 1 + (S.player.hp > S.player.maxHp * .5) + (s.shots > 0 && s.hits / s.shots >= .5) : 0;
-    $("endText").textContent = `${S.over.win ? "★".repeat(stars) + "☆".repeat(3 - stars) + "\n" : ""}Xe địch hạ được: ${s.kills}${s.far ? ` · Xa nhất: ${s.far} m` : ""}\nPháo đã bắn: ${s.shots} · Trúng: ${s.hits}${s.shots ? ` (${Math.round(s.hits / s.shots * 100)}%)` : ""} · Xuyên giáp: ${s.pens}\nBị trúng đạn: ${s.taken} lần · Giáp còn: ${Math.max(0, Math.round(S.player.hp / S.player.maxHp * 100))}%${S.endless ? `\nKỷ lục: đợt ${record(S.wave)}` : S.wave ? `\nTrụ tới đợt ${S.wave}/${Battle.WAVES}` : ""}${S.goals ? `\nMục tiêu đã phá: ${S.goals.filter(b => b.gone).length}/${S.goals.length}` : ""}${S.points ? `\nĐiểm quân còn lại: ta ${Math.ceil(S.tickets[0])} · địch ${Math.ceil(S.tickets[1])}` : ""}\nCông trình đã phá: ${s.works}\nThời gian: ${Math.floor(S.time / 60)} phút ${Math.floor(S.time % 60)} giây`;
+    const stars_ = S.over.win ? 1 + (S.player.hp > S.player.maxHp * .5) + (s.shots > 0 && s.hits / s.shots >= .5) : 0;
+    $("endText").textContent = `${S.over.win ? "★".repeat(stars_) + "☆".repeat(3 - stars_) + "\n" : ""}Xe địch hạ được: ${s.kills}${s.far ? ` · Xa nhất: ${s.far} m` : ""}\nPháo đã bắn: ${s.shots} · Trúng: ${s.hits}${s.shots ? ` (${Math.round(s.hits / s.shots * 100)}%)` : ""} · Xuyên giáp: ${s.pens}\nBị trúng đạn: ${s.taken} lần · Giáp còn: ${Math.max(0, Math.round(S.player.hp / S.player.maxHp * 100))}%${S.endless ? `\nKỷ lục: đợt ${record(S.wave)}` : S.wave ? `\nTrụ tới đợt ${S.wave}/${Battle.WAVES}` : ""}${S.goals ? `\nMục tiêu đã phá: ${S.goals.filter(b => b.gone).length}/${S.goals.length}` : ""}${S.points ? `\nĐiểm quân còn lại: ta ${Math.ceil(S.tickets[0])} · địch ${Math.ceil(S.tickets[1])}` : ""}\nCông trình đã phá: ${s.works}\nThời gian: ${Math.floor(S.time / 60)} phút ${Math.floor(S.time % 60)} giây`;
+    $("endText").textContent += campResult(S.over.win, stars_);
     $("end").classList.remove("hidden");
   }
 
