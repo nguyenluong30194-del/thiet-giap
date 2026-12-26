@@ -318,20 +318,42 @@ const TANKS = [
   { id: "lec", cal: 120, hpt: 27, name: "Leclerc XLR", side: "NATO · PHÁP", team: 1, hp: 108, speed: 72, reload: 5.0, traverse: 40, down: -8, up: 18,
     armor: { hull: [640, 200, 85], turret: [800, 300, 100] }, pen: [700, 520, 45], vel: [1750, 1100, 870],
     note: "Nạp đạn tự động nhanh nhất, cơ động, giáp vừa.", style: "lec", color: [.30, .36, .22] },
+  // cls: "ifv" xe chiến đấu bọc thép (pháo tự động bắn nhanh + tên lửa), "spg" pháo tự hành (đạn nổ cỡ lớn, giáp mỏng)
+  // dmg: hệ số sát thương mỗi phát; ammo: số viên xuyên giáp, nổ lõm, nổ phá
+  { id: "bmp3", cls: "ifv", cal: 30, dmg: .2, ammo: [180, 0, 220], missiles: 6, mreload: 8, atgm: true, hpt: 28, name: "BMP-3", side: "NGA", team: 0, hp: 62, speed: 70, reload: .35, traverse: 55, down: -6, up: 45,
+    armor: { hull: [110, 55, 30], turret: [130, 70, 35] }, pen: [115, 0, 14, 750], vel: [1150, 900, 900, 320],
+    note: "Xe chiến đấu bộ binh: pháo 30 mm bắn liên thanh (giữ nút bắn), tên lửa diệt tăng. Giáp mỏng.", style: "ifv", color: [.23, .30, .17] },
+  { id: "bradley", cls: "ifv", cal: 25, dmg: .18, ammo: [210, 0, 240], missiles: 7, mreload: 8, atgm: true, hpt: 20, name: "M2A3 Bradley", side: "MỸ", team: 1, hp: 72, speed: 61, reload: .3, traverse: 60, down: -10, up: 45,
+    armor: { hull: [140, 70, 35], turret: [160, 85, 40] }, pen: [110, 0, 12, 850], vel: [1350, 900, 950, 300],
+    note: "Pháo 25 mm và tên lửa TOW. Nhanh, quét xe nhẹ rất tốt, sợ đạn tăng.", style: "ifv", color: [.60, .50, .32] },
+  { id: "puma", cls: "ifv", cal: 30, dmg: .2, ammo: [170, 0, 220], missiles: 4, mreload: 8, atgm: true, hpt: 27, name: "Puma IFV", side: "NATO · ĐỨC", team: 1, hp: 78, speed: 70, reload: .32, traverse: 60, down: -10, up: 45,
+    armor: { hull: [170, 90, 40], turret: [180, 100, 45] }, pen: [130, 0, 14, 800], vel: [1400, 900, 950, 320],
+    note: "Thiết giáp được bảo vệ tốt nhất, pháo 30 mm và tên lửa Spike.", style: "ifv", color: [.27, .33, .23] },
+  { id: "msta", cls: "spg", cal: 152, ammo: [0, 8, 34], hpt: 17, name: "2S19 Msta-S", side: "NGA", team: 0, hp: 70, speed: 60, reload: 8.0, traverse: 16, down: -3, up: 45,
+    armor: { hull: [80, 45, 25], turret: [90, 50, 30] }, pen: [0, 320, 95], vel: [800, 800, 720],
+    note: "Pháo tự hành 152 mm: đạn nổ sát thương cả cụm, gọi 5 loạt pháo gián tiếp (C). Giáp rất mỏng, đứng xa mà bắn.", style: "spg", color: [.23, .29, .16] },
+  { id: "m109", cls: "spg", cal: 155, ammo: [0, 8, 34], hpt: 15, name: "M109A7 Paladin", side: "MỸ", team: 1, hp: 68, speed: 56, reload: 8.0, traverse: 16, down: -3, up: 45,
+    armor: { hull: [75, 45, 25], turret: [85, 50, 30] }, pen: [0, 320, 95], vel: [800, 800, 700],
+    note: "Pháo tự hành 155 mm: hoả lực cực mạnh, gọi 5 loạt pháo gián tiếp (C). Đừng để địch áp sát.", style: "spg", color: [.60, .51, .33] },
+  { id: "pzh", cls: "spg", cal: 155, ammo: [0, 8, 34], hpt: 17, name: "PzH 2000", side: "NATO · ĐỨC", team: 1, hp: 80, speed: 60, reload: 6.8, traverse: 18, down: -3, up: 45,
+    armor: { hull: [100, 55, 30], turret: [110, 60, 35] }, pen: [0, 330, 100], vel: [820, 820, 750],
+    note: "Pháo tự hành nạp đạn nhanh nhất, 155 mm, gọi 5 loạt pháo gián tiếp (C).", style: "spg", color: [.27, .33, .23] },
 ];
 const AMMO = [
   { key: "APFSDS", name: "Xuyên giáp", count: 24, color: [1, .85, .4] },
   { key: "HEAT", name: "Nổ lõm", count: 14, color: [1, .55, .25] },
   { key: "HE", name: "Nổ phá", count: 8, color: [1, .35, .2] },
-  { key: "INVAR", name: "Tên lửa 9M119", count: 4, color: [1, .7, .4] },
+  { key: "ATGM", name: "Tên lửa chống tăng", count: 4, color: [1, .7, .4] },
   { key: "CHÁY", name: "Đạn cháy", count: 6, color: [1, .5, .1] },
   { key: "CÔNG PHÁ", name: "Đạn công phá", count: 5, color: [1, .3, .15] },
 ];
+// số đạn mang theo của một xe
+const fullAmmo = def => AMMO.map((a, i) => i === 3 ? (def.atgm ? def.missiles || a.count : 0) : i > 3 ? (def.team !== 0 || def.cls ? 0 : a.count) : def.ammo ? def.ammo[i] : a.count);
 const MG = 9; // loại đạn súng máy
 // xe tăng Nga đời mới bắn được tên lửa chống tăng qua nòng pháo, lái theo tia laser
 for (const t of TANKS) if (["t72", "t90", "t14"].includes(t.id)) { t.atgm = true; t.pen.push(900); t.vel.push(350); }
 // đạn cháy và đạn công phá: chỉ xe Nga / Liên Xô (số liệu đặt cho lối chơi)
-for (const t of TANKS) if (t.team === 0) { t.pen[4] = 30; t.vel[4] = 850; t.pen[5] = 150; t.vel[5] = 800; }
+for (const t of TANKS) if (t.team === 0 && !t.cls) { t.pen[4] = 30; t.vel[4] = 850; t.pen[5] = 150; t.vel[5] = 800; }
 const DIFF = [
   { err: 2.6, react: 3.2, dmg: .6, autoLead: true },
   { err: 1.5, react: 2.2, dmg: .85, autoLead: false },
@@ -1306,6 +1328,8 @@ const Models = (() => {
   // Kích thước va chạm dùng chung với hình vẽ
   function dims(style) {
     if (style === "t54") return { hull: { w: 3.3, len: 6.4, y0: .35, y1: 1.45 }, turretY: 1.45, turret: { w: 2.45, h: .78, z0: -1.3, z1: 1.35 }, gunZ: 1.15, gunY: .36, gunLen: 4.8 };
+    if (style === "ifv") return { hull: { w: 3.2, len: 6.6, y0: .35, y1: 1.85 }, turretY: 1.85, turret: { w: 1.9, h: .62, z0: -1.0, z1: .95 }, gunZ: .9, gunY: .3, gunLen: 3.3 };
+    if (style === "spg") return { hull: { w: 3.5, len: 7.4, y0: .35, y1: 1.6 }, turretY: 1.6, turret: { w: 3.1, h: 1.4, z0: -2.6, z1: 1.0 }, gunZ: 1.0, gunY: .75, gunLen: 7.0 };
     const ru = style.startsWith("ru") || style === "t14";
     return {
       hull: { w: ru ? 3.6 : 3.75, len: style === "chal" ? 8.0 : ru ? 7.0 : 7.7, y0: .35, y1: ru ? 1.55 : 1.75 },
@@ -1405,7 +1429,8 @@ const Models = (() => {
     }
   }
   function markings(turret, t, s, T) {
-    const x = s === "t54" ? 1.24 : s === "t14" ? 1.37 : s === "ru72" || s === "ru90" ? 1.4 : s === "leo" ? 1.52 : 1.57;
+    const light = s === "ifv" || s === "spg";
+    const x = light ? dims(s).turret.w / 2 + .05 : s === "t54" ? 1.24 : s === "t14" ? 1.37 : s === "ru72" || s === "ru90" ? 1.4 : s === "leo" ? 1.52 : 1.57;
     const y = s === "t14" ? .4 : .34, z = s === "t54" ? -.15 : s === "t14" ? -.6 : -.55;
     const code = String(100 + [...t.id].reduce((a, ch) => a * 7 + ch.charCodeAt(0), 3) % 800);
     for (const k of [-1, 1]) {
@@ -1547,6 +1572,18 @@ const Models = (() => {
         Geo.m = 0; Geo.cyl(turret, "z", [.75, .55, 1.0], .2, .25, c2, 16); // đèn hồng ngoại
         Geo.m = 7; Geo.cyl(turret, "z", [.75, .55, 1.14], .16, .03, GLASS, 16);
       }
+    } else if (s === "ifv") { // tháp nhỏ, ống phóng tên lửa bên hông, khoang chở quân phía sau
+      wedge(turret, 0, .06, H, 1.9, -1.0, .95, 1.5, -.95, .55, c, 1, .06);
+      box(turret, -1.12, .42, -.15, .36, .36, 1.25, c2);
+      Geo.m = 0; Geo.cyl(turret, "z", [-1.12, .42, .49], .12, .03, RUBBER, 12);
+      box(turret, .45, H + .2, .1, .34, .3, .4, c2); box(turret, .45, H + .22, .31, .24, .17, .02, GLASS, 7);
+      box(hull, 0, top + .16, -L / 2 + 1.35, W - .35, .34, 2.4, c, 1, .08);
+      for (const x of [-.62, .62]) box(hull, x, top + .36, -L / 2 + 1.3, .7, .06, 1.0, c2);
+    } else if (s === "spg") { // tháp hộp rất lớn lùi về sau
+      wedge(turret, 0, .06, H, 3.1, -2.6, 1.0, 2.8, -2.55, .45, c, 1, .08);
+      box(turret, 0, .62, -2.72, 2.4, .9, .28, c2, 1, .06);
+      for (const k of [-1, 1]) { box(turret, k * 1.58, .65, -1.2, .06, .8, .8, c3); box(turret, k * 1.58, .65, -.25, .06, .8, .7, c2); }
+      box(turret, -.8, H + .18, .15, .4, .3, .45, c2); box(turret, -.8, H + .2, .39, .28, .18, .02, GLASS, 7);
     } else if (s === "t14") {
       wedge(turret, 0, .06, H, 2.4, -2.0, 1.6, 1.6, -1.7, .7, c, 1, .09);
       box(turret, 0, H + .1, -.4, .9, .2, 1.1, c2);
@@ -1602,7 +1639,7 @@ const Models = (() => {
       box(turret, k * (T.w / 2 - .15), .52, .25 - i * .19, .14, .08, .1, c2);
       Geo.m = 2; Geo.cyl(turret, "z", [k * (T.w / 2 - .06), .6, .29 - i * .19], .065, .26, STEEL, 10, .075);
     }
-    for (const x of [-.95, .95]) { Geo.m = 2; Geo.cyl(turret, "y", [x, H + .1, -1.45], .06, .16, STEEL, 8); Geo.cyl(turret, "y", [x, H + 1.0, -1.45], .016, 1.7, RUBBER, 5, .006); }
+    for (const x of s === "ifv" ? [-.7, .7] : [-.95, .95]) { const az = s === "ifv" ? -.75 : -1.45; Geo.m = 2; Geo.cyl(turret, "y", [x, H + .1, az], .06, .16, STEEL, 8); Geo.cyl(turret, "y", [x, H + 1.0, az], .016, 1.7, RUBBER, 5, .006); }
     // tay vịn
     for (const k of [-1, 1]) if (s !== "ru72" && s !== "ru90" && !old) rail(turret, [k * (T.w / 2 - .42), H + .09, -1.5], [k * (T.w / 2 - .42), H + .09, -.2]);
 
@@ -1613,6 +1650,16 @@ const Models = (() => {
     wedge(gun, 0, -.24, .24, .56, -.15, .5, .46, -.15, .34, c2, 1, .08);
     Geo.m = 0; Geo.cyl(gun, "z", [0, 0, .62], .2, .4, [.2, .21, .15], 16, .15); // bạt che
     Geo.m = 1;
+    if (s === "ifv") { // pháo tự động nòng mảnh
+      Geo.cyl(gun, "z", [0, 0, gl / 2], .055, gl, c2, 12, .045);
+      Geo.cyl(gun, "z", [0, 0, .9], .09, .7, c, 14);
+      Geo.cyl(gun, "z", [0, 0, gl - .1], .08, .2, c2, 12);
+    } else if (s === "spg") { // nòng dài cỡ lớn, loa hãm lùi
+      Geo.cyl(gun, "z", [0, 0, gl / 2], .15, gl, c, 20, .115);
+      Geo.cyl(gun, "z", [0, 0, gl * .55], .19, .7, c2, 20);
+      for (const z of [gl - .45, gl - .12]) Geo.cyl(gun, "z", [0, 0, z], .2, .2, c2, 18);
+      Geo.cyl(gun, "z", [0, 0, gl - .28], .14, .14, c, 18);
+    } else {
     Geo.cyl(gun, "z", [0, 0, gl / 2], old ? .105 : .125, gl, c, 20, old ? .082 : .098);
     if (old) Geo.cyl(gun, "z", [0, 0, gl - .62], .14, .6, c2, 20); // bầu hút khói gần miệng nòng
     else {
@@ -1621,7 +1668,8 @@ const Models = (() => {
     }
     Geo.cyl(gun, "z", [0, 0, gl - .16], old ? .1 : .128, .28, c, 20);
     box(gun, 0, .14, gl - .15, .1, .07, .18, c2);
-    Geo.m = 0; Geo.cyl(gun, "z", [0, 0, gl + .002], .068, .02, [.015, .015, .015], 16);
+    }
+    Geo.m = 0; Geo.cyl(gun, "z", [0, 0, gl + .002], s === "ifv" ? .03 : s === "spg" ? .085 : .068, .02, [.015, .015, .015], 16);
 
     return cache[t.id] = { hull: Engine.mesh(hull), turret: Engine.mesh(turret), gun: Engine.mesh(gun), dims: d, camo: camo(t) };
   }
@@ -2635,7 +2683,7 @@ const Battle = (() => {
   function makeTank(def, team, x, z, yaw) {
     const t = {
       def, team, x, z, yaw, y: World.heightAt(x, z), speed: 0, hp: def.hp, maxHp: def.hp, dead: false,
-      model: Models.build(def), relYaw: 0, gunPitch: 0, reload: 1.5, mgCool: 0, ammo: AMMO.map((a, i) => ((i === 3 && !def.atgm) || (i > 3 && def.team !== 0) ? 0 : a.count)), fire: 0, fireBy: null, type: 0,
+      model: Models.build(def), relYaw: 0, gunPitch: 0, reload: 1.5, mgCool: 0, ammo: fullAmmo(def), fire: 0, fireBy: null, type: def.cls === "spg" ? 2 : 0,
       trackDmg: 0, gunDmg: 0, engineDmg: 0, gunnerT: 0, loaderT: 0, driverT: 0, fuel: 30, smokeOn: false, smoke: def.classic ? 0 : 3, smokeCool: 0, throttle: 0, steer: 0, toss: null, burn: 0, spotted: 0,
       ai: { target: null, scan: rand(0, 1), react: 0, errY: 0, errP: 0, way: null, stuck: 0, reverse: 0, halt: 0 },
     };
@@ -2757,27 +2805,28 @@ const Battle = (() => {
     const shell = { p, v: V.mul(dir, missile ? 190 : t.def.vel[t.type]), type: t.type, owner: t, life: missile ? 15 : 6, path: [p], start: S.time };
     S.shells.push(shell);
     t.recoil = 1;
+    const auto = t.def.cal < 50 && !missile;
     t.flashT = 3; // chớp lửa đầu nòng lộ vị trí trong đêm
     // giật lùi hất cả thân xe về phía ngược nòng
     t.pitV = (t.pitV || 0) + Math.cos(t.relYaw) * .16;
     t.rolV = (t.rolV || 0) - Math.sin(t.relYaw) * .2;
     // sóng xung kích thổi bụi quanh xe, chớp lửa đầu nòng
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < (auto ? 0 : 34); i++) {
       const a = i / 34 * Math.PI * 2, r = rand(3, 5), q = [t.x + Math.sin(a) * r, 0, t.z + Math.cos(a) * r];
       q[1] = World.heightAt(q[0], q[2]) + .2;
       puff(q, [Math.sin(a) * rand(5, 12), rand(.3, 1.6), Math.cos(a) * rand(5, 12)], rand(.8, 1.8), rand(.9, 1.8), World.biome.dust, .4, 2.6);
     }
-    sparks(p, dir, 46, .35, 90, .28);
+    sparks(p, dir, auto ? 6 : 46, .35, 90, auto ? .15 : .28);
     const side = V.norm(V.cross(dir, [0, 1, 0]));
-    for (const k of [-1, 1]) for (let i = 0; i < 6; i++) puff(p, V.add(V.mul(side, k * rand(4, 16)), V.mul(dir, rand(0, 6))), rand(.07, .16), rand(.7, 1.6), [1, .62, .2], .95, 3);
+    for (const k of [-1, 1]) for (let i = 0; i < (auto ? 0 : 6); i++) puff(p, V.add(V.mul(side, k * rand(4, 16)), V.mul(dir, rand(0, 6))), rand(.07, .16), rand(.7, 1.6), [1, .62, .2], .95, 3);
     t.ammo[t.type]--;
-    t.reload = t.def.reload;
-    flash(p, 1.5, .16);
-    for (let i = 0; i < 10; i++) puff(p, V.add(V.mul(dir, rand(5, 30)), [rand(-2, 2), rand(-1, 2), rand(-2, 2)]), rand(.08, .25), rand(1, 2.2), [1, .75, .3], .95, 2);
-    for (let i = 0; i < 10; i++) puff(p, V.add(V.mul(dir, rand(1, 10)), [rand(-1, 1), rand(0, 2), rand(-1, 1)]), rand(1, 2.4), rand(1, 2), [.55, .52, .47], .45, 2);
-    for (let i = 0; i < 8; i++) puff([t.x + rand(-4, 4), t.y + .3, t.z + rand(-4, 4)], [rand(-2, 2), rand(.3, 2), rand(-2, 2)], rand(.8, 1.8), 2, World.biome.dust, .4, 2);
-    Sound.cannon(listen(p), t === S.player);
-    if (t === S.player) { S.shake = 1; S.stats.shots++; S.lastShot = shell; }
+    t.reload = missile && t.def.mreload || t.def.reload;
+    flash(p, auto ? .5 : 1.5, auto ? .08 : .16);
+    for (let i = 0; i < (auto ? 1 : 10); i++) puff(p, V.add(V.mul(dir, rand(5, 30)), [rand(-2, 2), rand(-1, 2), rand(-2, 2)]), rand(.08, .25), rand(1, 2.2), [1, .75, .3], .95, 2);
+    for (let i = 0; i < (auto ? 1 : 10); i++) puff(p, V.add(V.mul(dir, rand(1, 10)), [rand(-1, 1), rand(0, 2), rand(-1, 1)]), rand(1, 2.4), rand(1, 2), [.55, .52, .47], .45, 2);
+    for (let i = 0; i < (auto ? 0 : 8); i++) puff([t.x + rand(-4, 4), t.y + .3, t.z + rand(-4, 4)], [rand(-2, 2), rand(.3, 2), rand(-2, 2)], rand(.8, 1.8), 2, World.biome.dust, .4, 2);
+    if (auto) Sound.mg(listen(p), t === S.player); else Sound.cannon(listen(p), t === S.player);
+    if (t === S.player) { S.shake = auto ? Math.max(S.shake, .3) : 1; S.stats.shots++; S.lastShot = shell; }
     return true;
   }
 
@@ -2928,7 +2977,7 @@ const Battle = (() => {
       return;
     }
     const eff = armor / Math.max(cos, .35);
-    const scale = by.team === S.player.team && !me ? 1 : me ? S.diff.dmg : 1;
+    const scale = (by.team === S.player.team && !me ? 1 : me ? S.diff.dmg : 1) * (shell.type === 3 ? 1 : by.def.dmg || 1);
     const hard = S.real ? 1.8 : 1;
     if (shell.type === 4) { // đạn cháy: ít xuyên, nhưng dính lên giáp và cháy lan vào khoang động cơ
       const rear = face === 2 || h.axis === 1;
@@ -2946,7 +2995,7 @@ const Battle = (() => {
       if (me) say("Trúng đạn công phá! Đứt xích", "#ff7a6a");
       woundCrew(t, h.part, me, mine);
     } else if (shell.type === 2 && pen < eff) { // đạn nổ phá không xuyên vẫn gây hại nhẹ
-      t.hp -= rand(8, 16) * scale;
+      t.hp -= rand(8, 16) * scale * (by.def.cls === "spg" ? 3 : 1); // đạn pháo cỡ lớn chấn động mạnh
       if (h.part === "hull" && Math.random() < .5) t.trackDmg = 8;
       note("NỔ PHÁ — HƯ HẠI NHẸ", data);
       if (mine) say(`Nổ phá trúng ${faceName} — hư hại nhẹ`);
@@ -2972,7 +3021,7 @@ const Battle = (() => {
       else if (h.part === "hull" && face === 1 && Math.random() < .5) { t.trackDmg = 10; if (mine) say("Đứt xích địch"); }
       else if (h.part === "turret" && Math.random() < .35) { t.gunDmg = 6; if (mine) say("Kẹt cơ cấu xoay tháp địch"); }
       if (me && t.trackDmg > 0) say("Đứt xích! Nhấn R để sửa nhanh", "#ff7a6a");
-      woundCrew(t, h.part, me, mine);
+      if (!by.def.dmg || shell.type === 3 || Math.random() < .2) woundCrew(t, h.part, me, mine);
     }
     if (t.hp <= 0) { destroy(t, by, false); if (mine) S.report.outcome = "XUYÊN GIÁP — TIÊU DIỆT"; }
     else if (!me && t.ai) { t.ai.target = by; t.ai.react = S.diff.react * .6; }
@@ -3019,6 +3068,18 @@ const Battle = (() => {
     tower: { r: 7, dmg: 8, boom: .7 }, block: { r: 18, dmg: 22, boom: 1.4 },
   };
   const gapTo = (b, p) => Math.hypot(Math.max(0, Math.abs(p[0] - b.x) - b.w / 2), Math.max(0, Math.abs(p[2] - b.z) - b.d / 2));
+
+  // đạn nổ của pháo tự hành rơi gần: mảnh và sức ép sát thương cả cụm xe
+  function splash(p, by) {
+    for (const t of S.tanks) {
+      const d = V.len(V.sub(center(t), p));
+      if (t.dead || d >= 13) continue;
+      t.hp -= rand(18, 30) * (1 - d / 16) * (t === S.player ? S.diff.dmg : 1) * (S.real ? 1.8 : 1);
+      if (d < 7) t.trackDmg = 7;
+      if (by === S.player && t.team !== by.team) S.hitMark = { at: S.time };
+      if (t.hp <= 0) destroy(t, by, false);
+    }
+  }
 
   function strikeBuildings(p, s) {
     for (const b of World.buildings) {
@@ -3139,6 +3200,7 @@ const Battle = (() => {
           Sound.boom(listen(p) * (big ? 1 : 1.8), big);
           if (s.type === 4) S.fires.push({ p: [p[0], World.heightAt(p[0], p[2]), p[2]], r: 6, t: 14, smoke: 0, owner: s.owner });
           strikeBuildings(p, s);
+          if (s.type === 2 && s.owner.def.cls === "spg") splash(p, s.owner);
           if (s.type === 2 || s.type === 5) blastTrees(p, (s.type === 5 ? 7 : 4) * bore);
           if (big) for (const t of S.tanks)
             if (!t.dead && V.len(V.sub(center(t), p)) < 12 * bore) { t.hp -= rand(14, 24) * (S.real ? 1.8 : 1); t.trackDmg = 8; if (t.hp <= 0) destroy(t, s.owner, false); }
@@ -3357,7 +3419,7 @@ const Battle = (() => {
     let goal = null;
     if (t.ammo[t.type] <= 0) {
       const next = t.ammo.findIndex((n, i) => n > 0 && i < 3); // máy không dùng tên lửa
-      if (next >= 0) { t.type = next; t.reload = t.def.reload; } else t.ammo = AMMO.map(a => a.count); // AI được tiếp đạn
+      if (next >= 0) { t.type = next; t.reload = t.def.reload; } else t.ammo = fullAmmo(t.def); // AI được tiếp đạn
     }
     if (e) {
       const dist = Math.hypot(e.x - t.x, e.z - t.z), v = t.def.vel[t.type];
@@ -3373,7 +3435,7 @@ const Battle = (() => {
         fire(t);
         ai.errY = ai.errY * .45 + rand(-1, 1) * D.err * .6;
         ai.errP = ai.errP * .45 + rand(-1, 1) * D.err * .3;
-        ai.react = rand(.3, 1.2);
+        ai.react = t.def.dmg ? rand(.15, .6) : rand(.3, 1.2);
         ai.halt = rand(2, 5);
         if (t.hp < t.maxHp * .4) popSmoke(t);
       }
@@ -3439,7 +3501,7 @@ const Battle = (() => {
     t.rol = (t.rol || 0) + t.rolV * dt;
     // khói diesel / luồng khí nóng phụt ra khi đạp ga
     if (t.throttle && Math.random() < dt * (acc > .4 ? 14 : 3)) {
-      const q = M.point(t.mat, [rand(-.9, .9), 1.5, -t.model.dims.hull.len / 2 - .2]), gas = t.def.id.startsWith("m1");
+      const q = M.point(t.mat, [rand(-.9, .9), 1.5, -t.model.dims.hull.len / 2 - .2]), gas = /^m1a/.test(t.def.id);
       puff(q, [-Math.sin(t.yaw) * 2, rand(.8, 1.8), -Math.cos(t.yaw) * 2], rand(.6, 1.3), .5, gas ? [.55, .55, .56] : [.13, .12, .11], gas ? .12 : acc > .4 ? .45 : .2, 1.4);
     }
     let x = t.x + Math.sin(t.yaw) * t.speed * dt, z = t.z + Math.cos(t.yaw) * t.speed * dt;
@@ -3519,7 +3581,7 @@ const Battle = (() => {
     if (S.range) {
       const p = S.player;
       p.hp = p.maxHp; p.fire = 0;
-      p.ammo.forEach((n, i) => { if (n > 0) p.ammo[i] = AMMO[i].count; });
+      p.ammo.forEach((n, i) => { if (n > 0) p.ammo[i] = fullAmmo(p.def)[i]; });
       S.tanks.forEach((t, i) => {
         if (t === p) return;
         t.spotted = 2.5;
@@ -3629,7 +3691,11 @@ const Battle = (() => {
     } else S.over.t -= dt;
   }
 
-  const pickTank = team => { const l = TANKS.filter(t => t.team === team && !t.classic); return l[Math.random() * l.length | 0]; };
+  const pickTank = team => { // phần lớn là xe tăng, thỉnh thoảng có xe thiết giáp và pháo tự hành
+    const r = Math.random(), cls = r < .68 ? undefined : r < .9 ? "ifv" : "spg";
+    const l = TANKS.filter(t => t.team === team && !t.classic && t.cls === cls);
+    return l[Math.random() * l.length | 0];
+  };
   const WAVES = 5;
   // phòng thủ: đợt địch mới đông dần; xe ta được sửa, tiếp đạn, bổ sung đồng đội đã mất một phần
   function nextWave() {
@@ -3643,9 +3709,9 @@ const Battle = (() => {
     for (let i = 0; i < 2 && friends < S.size; i++, friends++)
       S.tanks.push(makeTank(pickTank(p.team), p.team, p.x + rand(-90, 90), -zSide + rand(-30, 30), p.team === 0 ? 0 : Math.PI));
     p.hp = Math.min(p.maxHp, p.hp + p.maxHp * .45);
-    p.ammo = AMMO.map((a, i) => ((i === 3 && !p.def.atgm) || (i > 3 && p.def.team !== 0) ? 0 : a.count));
+    p.ammo = fullAmmo(p.def);
     p.smoke = p.def.classic ? 0 : 3; p.fuel = 30; p.fire = p.trackDmg = p.gunDmg = p.engineDmg = p.gunnerT = p.loaderT = p.driverT = 0;
-    S.mark = null; S.arty = 2;
+    S.mark = null; S.arty = p.def.cls === "spg" ? 5 : 2;
     say(`ĐỢT ${S.wave}${S.endless ? "" : "/" + WAVES}: ${count} xe địch đang tiến vào! Xe đã được sửa và tiếp đạn`, "#ffb04a");
   }
 
@@ -3719,7 +3785,7 @@ const Battle = (() => {
     const pdef = TANKS.find(t => t.id === playerId);
     if (!BIOMES[map]) { const all = Object.keys(BIOMES); map = all[Math.random() * all.length | 0]; }
     World.generate(1 + (Math.random() * 1e9 | 0), map);
-    Object.assign(S, { mark: null, markPos: null, tanks: [], shells: [], fires: [], parts: [], smokes: [], flashes: [], sparks: [], craters: [], tracks: [], report: null, messages: [], feed: [], diff: DIFF[diff], time: 0, over: null, shake: 0, hurtT: 0, stats: { shots: 0, hits: 0, kills: 0, works: 0, far: 0, pens: 0, taken: 0 }, hitMark: null, arty: 2, barrage: null, wave: defend ? 1 : 0, size, rest: 0, points: null, tickets: [TICKETS, TICKETS], endless: task === "3", goals: null, range: task === "5", limit: RAID_TIME, order: 0, cover: "", coverT: 0, ambush: null, alert: false });
+    Object.assign(S, { mark: null, markPos: null, tanks: [], shells: [], fires: [], parts: [], smokes: [], flashes: [], sparks: [], craters: [], tracks: [], report: null, messages: [], feed: [], diff: DIFF[diff], time: 0, over: null, shake: 0, hurtT: 0, stats: { shots: 0, hits: 0, kills: 0, works: 0, far: 0, pens: 0, taken: 0 }, hitMark: null, arty: pdef.cls === "spg" ? 5 : 2, barrage: null, wave: defend ? 1 : 0, size, rest: 0, points: null, tickets: [TICKETS, TICKETS], endless: task === "3", goals: null, range: task === "5", limit: RAID_TIME, order: 0, cover: "", coverT: 0, ambush: null, alert: false });
     if (task === "6") { setupAmbush(pdef, size); say("PHỤC KÍCH — nằm im chờ đoàn xe địch vào tầm. Đội chỉ bắn khi bạn khai hỏa!"); return; }
     if (capture) S.points = [["A", 230], ["B", 0], ["C", -230]].map(([name, x]) => {
       const z = rand(-60, 60);
@@ -4181,7 +4247,7 @@ const HUD = (() => {
       else if (view.layErr > .006) text("ĐANG XOAY THÁP…", cx, ry - 18, "#ffd25a", 13, "center");
       if (p.ammo[p.type] <= 0) text("HẾT ĐẠN — ĐỔI LOẠI (phím số)", cx, ry, "#ff6a55", 15, "center", true);
       else if (p.gunDmg > 6) text("PHÁO HỎNG — R ĐỂ SỬA", cx, ry, "#ff6a55", 15, "center", true);
-      else if (p.reload > 0) { bar(cx - 60, ry - 8, 120, 7, 1 - p.reload / p.def.reload, "#ffb04a"); text(`Nạp đạn ${p.reload.toFixed(1)}s`, cx, ry + 16, "#ffb04a", 13, "center"); }
+      else if (p.reload > 0) { bar(cx - 60, ry - 8, 120, 7, Math.max(0, 1 - p.reload / (p.type === 3 && p.def.mreload || p.def.reload)), "#ffb04a"); text(`Nạp đạn ${p.reload.toFixed(1)}s`, cx, ry + 16, "#ffb04a", 13, "center"); }
       else text("SẴN SÀNG BẮN", cx, ry, "#8dff7a", 15, "center", true);
     }
 
@@ -4199,7 +4265,7 @@ const HUD = (() => {
     if (!p.dead && !S.range) text(`Đội${window.TOUCH ? "" : " (Q)"}: ${Battle.ORDERS[S.order]}${S.cover ? "   ◉ " + S.cover : ""}`, 20, window.TOUCH ? y0 + 142 : y0 - 32, S.cover ? "#9fe08a" : "#8cc8ff", 13, "left", true);
     text(dmg.length ? "Hỏng: " + dmg.join(", ") : "Xe ổn định", 20, y0 + 73, dmg.length ? "#ff6a55" : "#9aa88a", dmg.length > 2 ? 11 : 13);
     for (const [i, label, x] of [[3, "4 TÊN LỬA", 20], [4, "5 CHÁY", 118], [5, "6 C.PHÁ", 200]]) {
-      if (i === 3 ? !p.def.atgm : p.def.team !== 0) continue;
+      if (i === 3 ? !p.def.atgm : p.def.team !== 0 || p.def.cls) continue;
       const on = i === p.type;
       text(`${label} ${p.ammo[i]}`, x, y0 + 116, on ? "#ffe28a" : "#8c9380", on ? 13 : 12, "left", on);
     }
@@ -4298,24 +4364,24 @@ const HUD = (() => {
     const b = document.createElement("button");
     b.className = "card" + (t.id === selected ? " sel" : "");
     b.dataset.id = t.id;
-    b.innerHTML = `<div class="side">${t.side}</div><h3>${t.name}</h3>Pháo ${t.cal} mm`;
+    b.innerHTML = `<div class="side">${t.side}</div><h3>${t.name}</h3>${t.cls === "ifv" ? "Thiết giáp" : t.cls === "spg" ? "Pháo tự hành" : "Pháo"} ${t.cal} mm`;
     b.onclick = () => { selected = t.id; document.querySelectorAll(".card").forEach(c => c.classList.toggle("sel", c === b)); info(); };
     $("tanks").appendChild(b);
   }
 
   // bảng thông số của xe đang chọn, thanh dài ngắn so với xe mạnh nhất
   function info() {
-    const t = TANKS.find(x => x.id === selected), top = f => Math.max(...TANKS.map(f));
+    const t = TANKS.find(x => x.id === selected), main = TANKS.filter(x => !x.cls), top = f => Math.max(...main.map(f));
     const rows = [
       ["Giáp tháp", t.armor.turret[0] / top(x => x.armor.turret[0]), t.armor.turret[0] + " mm"],
       ["Giáp thân", t.armor.hull[0] / top(x => x.armor.hull[0]), t.armor.hull[0] + " mm"],
       ["Sức xuyên", t.pen[0] / top(x => x.pen[0]), t.pen[0] + " mm"],
       ["Tốc độ", t.speed / top(x => x.speed), t.speed + " km/h"],
-      ["Nạp đạn", Math.min(...TANKS.map(x => x.reload)) / t.reload, t.reload + " s"],
+      ["Nạp đạn", Math.min(1, Math.min(...main.map(x => x.reload)) / t.reload), t.reload + " s"],
       ["Xoay tháp", t.traverse / top(x => x.traverse), t.traverse + "°/s"],
     ];
     $("info").innerHTML = `<div class="side">${t.side}</div><h2>${t.name}</h2>` +
-      rows.map(([n, k, v]) => `<div class="stat"><span>${n}</span><i><b style="width:${Math.round(k * 100)}%"></b></i><em>${v}</em></div>`).join("") +
+      rows.map(([n, k, v]) => `<div class="stat"><span>${n}</span><i><b style="width:${Math.round(Math.min(1, k) * 100)}%"></b></i><em>${v}</em></div>`).join("") +
       `<p>${t.note}</p>`;
   }
   info();
@@ -4380,7 +4446,7 @@ const HUD = (() => {
   const HELP = [
     ["Lái xe", [["W ↑", "Tiến"], ["S ↓", "Lùi"], ["A ←", "Quay trái"], ["D →", "Quay phải"], ["Lăn chuột", "Kéo gần / xa máy quay"]]],
     ["Ngắm bắn", [["Chuột", "Xoay tháp pháo"], ["Chuột trái", "Bắn pháo"], ["F / E", "Súng máy (giữ)"], ["Chuột phải / Shift", "Vào, ra kính ngắm"], ["Lăn chuột", "Phóng đại (trong kính)"], ["Space", "Đo xa laser", p => !p.def.classic], ["Z / X", "Chỉnh cự ly bằng tay"]]],
-    ["Đạn", [["1", "Xuyên giáp APFSDS"], ["2", "Nổ lõm HEAT"], ["3", "Nổ phá HE"], ["4", "Tên lửa 9M119", p => p.def.atgm], ["5", "Đạn cháy", p => p.def.team === 0], ["6", "Đạn công phá", p => p.def.team === 0]]],
+    ["Đạn", [["1", "Xuyên giáp APFSDS"], ["2", "Nổ lõm HEAT"], ["3", "Nổ phá HE"], ["4", "Tên lửa chống tăng", p => p.def.atgm], ["5", "Đạn cháy", p => p.def.team === 0 && !p.def.cls], ["6", "Đạn công phá", p => p.def.team === 0 && !p.def.cls]]],
     ["Quan sát, phòng thân", [["T", "Ảnh nhiệt", p => !p.def.classic], ["N", "Kính hồng ngoại (đêm)", () => S.night], ["V / nút giữa", "Chỉ thị mục tiêu"], ["Q", "Lệnh đội: theo, giữ, xung phong, đánh sườn"], ["C", "Gọi pháo binh"], ["B", "Bật / tắt ổn định pháo"], ["G", "Lựu đạn khói", p => !p.def.classic], ["H", "Khói động cơ"], ["R", "Sửa xe, dập lửa"]]],
     ["Hệ thống", [["Tab", "Ẩn / hiện bảng phím"], ["P / Esc", "Tạm dừng, cài đặt"], ["M", "Tắt / bật tiếng"], ["F11", "Toàn màn hình"]]],
   ];
@@ -4460,7 +4526,7 @@ const HUD = (() => {
   function trigger() {
     if (Killcam.active) return;
     if (Battle.fire(S.player)) {
-      if (S.lastShot.type !== 3) Killcam.onShot(S.lastShot); // tên lửa phải tự lái, không quay chậm
+      if (S.lastShot.type !== 3 && S.player.def.cal >= 50) Killcam.onShot(S.lastShot); // tên lửa phải tự lái, không quay chậm
       if (Killcam.active) firing = false; }
   }
 
@@ -4635,8 +4701,8 @@ const HUD = (() => {
     }
     const n = ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6"].indexOf(e.code);
     if (n === 3 && !p.def.atgm) { Battle.say("Xe này không có tên lửa bắn qua nòng", "#c8d0d8"); return; }
-    if (n > 3 && p.def.team !== 0) { Battle.say("Chỉ xe Nga / Liên Xô có loại đạn này", "#c8d0d8"); return; }
-    if (n >= 0 && n !== p.type) { p.type = n; p.reload = p.def.reload; Battle.say("Nạp " + AMMO[n].name + " " + AMMO[n].key); }
+    if (n > 3 && (p.def.team !== 0 || p.def.cls)) { Battle.say("Chỉ xe tăng Nga / Liên Xô có loại đạn này", "#c8d0d8"); return; }
+    if (n >= 0 && n !== p.type) { p.type = n; p.reload = n === 3 && p.def.mreload || (p.def.dmg ? 2 : p.def.reload); Battle.say("Nạp " + AMMO[n].name + " " + AMMO[n].key); }
   });
   addEventListener("keyup", e => { keys[e.code] = false; });
   addEventListener("blur", () => pause(true));
@@ -4729,7 +4795,7 @@ const HUD = (() => {
     view.hullYaw = p.yaw; view.hullPitch = hullPitch;
     const turn = Math.abs(Battle.wrap(p.relYaw - (view.prevYaw ?? p.relYaw))) / dt;
     view.prevYaw = p.relYaw;
-    Sound.engine(Math.min(1, Math.abs(p.speed) / 18 + Math.abs(p.steer) * .25 + Math.abs(p.throttle) * .15), p.def.id.startsWith("m1"), Math.abs(p.speed), turn);
+    Sound.engine(Math.min(1, Math.abs(p.speed) / 18 + Math.abs(p.steer) * .25 + Math.abs(p.throttle) * .15), /^m1a/.test(p.def.id), Math.abs(p.speed), turn);
     let near = 1e9, speed = 0;
     for (const t of S.tanks) {
       const d = Math.hypot(t.x - p.x, t.z - p.z);
