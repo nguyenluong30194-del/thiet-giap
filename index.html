@@ -93,6 +93,7 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
 #campBtns button { display: flex; flex-direction: column; align-items: center; min-width: 150px; min-height: 48px; padding: 6px 10px; font-size: 14px; background: rgba(20, 26, 16, .85); color: #eee; border: 2px solid #5a6440; border-radius: 6px; cursor: pointer; }
 #campBtns button small { color: #f0c850; font-size: 12px; }
 #campBtns button.on { border-color: #f0c850; background: rgba(90, 80, 30, .9); }
+.tbtn.order { left: 50%; margin-left: 200px; top: 6px; width: 46px; height: 38px; border-radius: 19px; }
 
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -122,7 +123,7 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
   </div>
   <div class="opts">
     <label>Địa hình
-      <select id="map"><option value="country" selected>Đồng quê</option><option value="plain">Đồng bằng</option><option value="mountain">Đồi núi</option><option value="snow">Băng tuyết</option><option value="desert">Sa mạc</option><option value="forest">Rừng rậm</option><option value="random">Ngẫu nhiên</option></select>
+      <select id="map"><option value="city">Phố thị</option><option value="country" selected>Đồng quê</option><option value="plain">Đồng bằng</option><option value="mountain">Đồi núi</option><option value="snow">Băng tuyết</option><option value="desert">Sa mạc</option><option value="forest">Rừng rậm</option><option value="random">Ngẫu nhiên</option></select>
     </label>
     <label>Thời tiết
       <select id="weather"><option value="0" selected>Quang đãng</option><option value="1">Mưa</option><option value="2">Sương mù</option></select>
@@ -131,7 +132,7 @@ body.touch #full, body.touch #quit, body.touch #menuKeys, body.touch .help p[sty
       <select id="tod"><option value="0" selected>Ban ngày</option><option value="1">Ban đêm</option></select>
     </label>
     <label>Nhiệm vụ
-      <select id="task"><option value="0" selected>Tiêu diệt</option><option value="1">Phòng thủ 5 đợt</option><option value="2">Chiếm cứ điểm</option><option value="3">Sinh tồn (vô tận)</option><option value="4">Đột kích</option><option value="5">Trường bắn (tập)</option></select>
+      <select id="task"><option value="0" selected>Tiêu diệt</option><option value="1">Phòng thủ 5 đợt</option><option value="2">Chiếm cứ điểm</option><option value="3">Sinh tồn (vô tận)</option><option value="4">Đột kích</option><option value="5">Trường bắn (tập)</option><option value="6">Phục kích đoàn xe</option></select>
     </label>
     <label>Chế độ
       <select id="mode"><option value="0" selected>Thường</option><option value="1">Thực chiến (không chỉ điểm)</option></select>
@@ -266,6 +267,7 @@ if (window.TOUCH) addEventListener("DOMContentLoaded", () => {
     hold(b, () => { tap(code); more.classList.add("hidden"); });
   }
   button("menu-more", "⋯", () => more.classList.toggle("hidden"));
+  button("order", "ĐỘI", () => tap("KeyQ"));
   button("menu-pause", "II", () => tap("KeyP"));
 
   // chỉ hiện khi đang chơi
@@ -338,6 +340,7 @@ const DIFF = [
 
 // Địa hình. amp: độ cao [đồi lớn, gò vừa, gợn nhỏ]; ridge: dãy núi; trees/bushes: mật độ; look: 0 cỏ, 1 tuyết, 2 cát
 const BIOMES = {
+  city: { name: "Phố thị", amp: [3, 1, .3], ridge: 0, look: 0, clumps: 14, leafy: .9, bushes: 500, villages: 0, grass: .35, grassCol: [.2, .27, .12, .38, .4, .2], sky: [1, 1, 1.02], fog: 1.05, sun: [1, .99, .96], dust: [.52, .5, .46] },
   country: { name: "Đồng quê", amp: [30, 7, 1.2], ridge: 0, look: 0, clumps: 90, leafy: .4, bushes: 2600, villages: 7, grass: 1, grassCol: [.21, .30, .12, .40, .43, .21], sky: [1, 1, 1], fog: 1, sun: [1, 1, 1], dust: [.55, .47, .33] },
   plain: { name: "Đồng bằng", amp: [7, 2.2, .6], ridge: 0, look: 0, clumps: 45, leafy: .75, bushes: 1500, villages: 8, grass: 1, grassCol: [.34, .38, .12, .60, .52, .22], sky: [1.04, 1.03, 1], fog: .8, sun: [1.08, 1.02, .92], dust: [.6, .5, .32] },
   mountain: { name: "Đồi núi", amp: [34, 10, 2], ridge: 75, look: 0, clumps: 80, leafy: .1, bushes: 2400, villages: 4, grass: .6, grassCol: [.20, .28, .12, .36, .38, .2], sky: [.9, .96, 1.05], fog: .95, sun: [1, .98, .95], dust: [.5, .45, .36] },
@@ -1684,6 +1687,7 @@ const World = (() => {
       else if (kind === "plain") ground = t > .52 ? [.62 + r, .53 + r, .23] : [.31 + t * .1 + r, .40 + r, .16 + r]; // ruộng lúa chín
       else if (kind === "forest") ground = [.17 + t * .13 + r, .27 + r, .12 + r];
       else ground = t > .6 ? [.39 + r, .40 + r, .21] : [.24 + t * .1 + r, .34 + r, .17 + r];
+      if (kind === "city" && Math.abs(i * CELL - HALF) < 250 && Math.abs(j * CELL - HALF) < 260) ground = [.33 + r, .32 + r, .30 + r]; // nền phố
       const k = Math.min(1, Math.max(0, (13 - road) / 7));
       let col = ground.map((g, q) => g + (dirt[q] - g) * k);
       const n = vn[vn.length - 1], cliff = Math.min(1, Math.max(0, (.9 - n[1]) / .12)); // vách đá
@@ -1714,6 +1718,16 @@ const World = (() => {
       house(out, x, y, z, w, d, h);
       buildings.push({ kind: "house", name: "ngôi nhà", hp: 2.4, x, z, w, d, y0: y, y1: y + h + 1.6, data: out, from, to: out.length });
     }
+
+    if (kind === "city") // dãy nhà theo ô phố, chừa đại lộ và đường cái
+      for (let x = -210; x <= 210; x += 30) for (let z = -224; z <= 224; z += 32) {
+        if (x % 90 === 0 || z === 0 || rnd() < .22 || Math.abs(x - Math.sin((z + HALF) / 130) * 90) < 22) continue;
+        const w = 11 + rnd() * 6, d = 11 + rnd() * 7, h = 5 + rnd() * 5;
+        const y = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => heightAt(x + a * w / 2, z + b * d / 2))) - .4;
+        const out = bucket(x, z), from = out.length;
+        house(out, x, y, z, w, d, h);
+        buildings.push({ kind: "house", name: "ngôi nhà", hp: 2.4, x, z, w, d, y0: y, y1: y + h + 1.6, data: out, from, to: out.length });
+      }
 
     strongpoints(bucket);
 
@@ -3196,11 +3210,93 @@ const Battle = (() => {
     t.trackEdge = edge; t.trackAt = [t.x, t.z];
   }
 
+  // ---------- lệnh cho đồng đội ----------
+  const ORDERS = ["Tự do", "Theo tôi", "Giữ vị trí", "Xung phong", "Đánh sườn"];
+  function order() {
+    const mates = S.tanks.filter(t => !t.dead && t !== S.player && t.team === S.player.team);
+    if (!mates.length) { say("Không còn xe đồng đội để ra lệnh", "#c8d0d8"); return; }
+    S.order = (S.order + 1) % ORDERS.length;
+    say(`LỆNH ĐỘI: ${ORDERS[S.order].toUpperCase()}`, "#8cc8ff");
+  }
+  // điểm đến theo lệnh (null: đứng tại chỗ)
+  function orderGoal(t, foe) {
+    const p = S.player, k = S.tanks.filter(x => x.team === p.team && x !== p).indexOf(t), side = k % 2 ? 1 : -1;
+    const near = q => Math.hypot(q[0] - t.x, q[1] - t.z) < 9 ? null : q;
+    if (S.order === 2) return null;
+    if (S.order === 1) { // đội hình chữ V phía sau xe chỉ huy
+      const row = (k >> 1) + 1, s = Math.sin(p.yaw), c = Math.cos(p.yaw);
+      return near([p.x - s * 14 * row + c * 13 * row * side, p.z - c * 14 * row - s * 13 * row * side]);
+    }
+    let f = foe, best = 1e9;
+    if (!f) for (const e of S.tanks) { const d = Math.hypot(e.x - t.x, e.z - t.z); if (!e.dead && e.team !== t.team && d < best) { best = d; f = e; } }
+    if (!f) return null;
+    if (S.order === 3) return Math.hypot(f.x - t.x, f.z - t.z) > 70 ? [f.x, f.z] : null;
+    const a = Math.atan2(p.x - f.x, p.z - f.z) + side * 1.4; // vòng sang hai bên hông địch
+    return near([f.x + Math.sin(a) * 140, f.z + Math.cos(a) * 140]);
+  }
+
+  // ---------- ẩn nấp ----------
+  function updateCover(dt) {
+    if ((S.coverT -= dt) > 0) return;
+    S.coverT = .4;
+    for (const t of S.tanks) // đứng im trong lùm cây, lâu không nổ súng: địch ở xa không thấy
+      t.hidden = !t.dead && Math.abs(t.speed) < 1 && !(t.flashT > -5) && !(t.fire > 0) && World.trees.some(tr => Math.abs(tr.x - t.x) < 7 && Math.abs(tr.z - t.z) < 7);
+    const p = S.player;
+    let foe = null, bd = 700;
+    for (const e of S.tanks) { const d = Math.hypot(e.x - p.x, e.z - p.z); if (!e.dead && e.team !== p.team && d < bd) { bd = d; foe = e; } }
+    const blocked = y => { const o = sightPos(foe), d = V.sub([p.x, p.y + y, p.z], o), len = V.len(d); return World.raycast(o, V.mul(d, 1 / len), len - 4) !== null; };
+    S.cover = p.hidden ? "ẨN TRONG LÙM CÂY" : foe && blocked(.9) && !blocked(2.6) ? "CHE THÂN SAU ĐỊA HÌNH" : "";
+  }
+
+  // ---------- phục kích ----------
+  const roadX = z => Math.sin((z + World.HALF) / 130) * 90;
+  function updateAmbush() {
+    if (S.alert || S.over) return;
+    const p = S.player, foes = S.tanks.filter(t => !t.dead && t.team !== p.team);
+    const spotted = S.coverT === .4 && foes.some(e => S.tanks.some(f => !f.dead && f.team === p.team && Math.hypot(f.x - e.x, f.z - e.z) < 120 && canSee(e, f)));
+    if (S.stats.shots > 0 || p.mgCool > 0 || S.barrage || spotted || foes.some(e => e.hp < e.maxHp)) {
+      S.alert = true;
+      say(spotted ? "Ta đã bị phát hiện — nổ súng!" : "KHAI HỎA! Cả đội đánh!", "#ffb04a");
+    } else if (foes.some(e => e.z < S.ambush.z - 260)) {
+      S.over = { win: false, t: 1 };
+      say("Đoàn xe địch đã lọt qua ổ phục kích!", "#ff8a75");
+    }
+  }
+  function setupAmbush(pdef, size) {
+    // tìm chỗ phục bên đường: nhìn thấy đoạn đường rõ, ưu tiên có lùm cây
+    let best = null;
+    for (let n = 0; n < 80; n++) {
+      const z = rand(-120, 80), side = n % 2 ? 1 : -1, x = roadX(z) + side * rand(170, 260), eye = [x, World.heightAt(x, z) + 2.9, z];
+      if (World.buildings.some(b => Math.abs(b.x - x) < b.w / 2 + 6 && Math.abs(b.z - z) < b.d / 2 + 6)) continue;
+      let score = World.trees.some(tr => Math.abs(tr.x - x) < 6 && Math.abs(tr.z - z) < 6) ? 2.5 : 0;
+      for (let k = -3; k <= 3; k++) {
+        const q = [roadX(z + k * 30), World.heightAt(roadX(z + k * 30), z + k * 30) + 1.7, z + k * 30], d = V.sub(q, eye), len = V.len(d);
+        if (World.raycast(eye, V.mul(d, 1 / len), len - 4) === null) score++;
+      }
+      if (!best || score > best.score) best = { x, z, side, score };
+    }
+    best = best || { x: 140, z: 0, side: 1 };
+    const yaw = best.side > 0 ? -Math.PI / 2 : Math.PI / 2;
+    for (let i = 0; i < size; i++) {
+      const me = i === 0, z = best.z + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 28;
+      const t = makeTank(me ? pdef : pickTank(pdef.team), pdef.team, best.x + (me ? 0 : best.side * rand(-8, 12)), z, yaw);
+      S.tanks.push(t);
+      if (me) S.player = t;
+    }
+    for (let i = 0; i < size + 2; i++) {
+      const z = best.z + 230 + i * 42;
+      S.tanks.push(makeTank(pickTank(1 - pdef.team), 1 - pdef.team, roadX(z), z, Math.PI));
+    }
+    S.ambush = { z: best.z };
+    S.order = 2;
+  }
+
   function canSee(a, b) {
     const p = sightPos(a), q = [b.x, b.y + 2.2, b.z], d = V.sub(q, p), len = V.len(d), dir = V.mul(d, 1 / len);
     if (S.vis && len > S.vis * (a.def.classic ? .75 : 1) && !(b.flashT > 0 || b.fire > 0)) return false; // mưa, sương mù
     // ban đêm: kíp xe đời mới nhìn xa hơn; bên kia vừa bắn, đang cháy hoặc bật đèn hồng ngoại thì lộ từ xa
     if (S.night && len > (a.def.classic ? (a.ir ? 450 : 220) : 650) && !(b.flashT > 0 || b.fire > 0 || b.ir)) return false;
+    if (b.hidden && len > 170) return false;
     if (World.raycast(p, dir, len - 3) !== null) return false;
     // tán cây che tầm nhìn (đạn vẫn xuyên qua lá)
     const l2 = d[0] * d[0] + d[2] * d[2] || 1;
@@ -3222,6 +3318,12 @@ const Battle = (() => {
       return;
     }
     const ai = t.ai;
+    if (S.ambush && !S.alert && t.team !== S.player.team) { // đoàn xe hành quân, chưa biết có phục kích
+      const z = t.z - 25, turn = wrap(Math.atan2(roadX(z) - t.x, z - t.z) - t.yaw);
+      t.steer = Math.max(-1, Math.min(1, turn * 2)); t.throttle = .45;
+      layGun(t, V.dir(t.yaw, 0), dt);
+      return;
+    }
     // địch ngắm kém và phản ứng chậm hơn đồng đội ta, để người chơi có cơ hội ra tay trước
     const D = t.team === S.player.team ? S.diff : { err: S.diff.err * 1.7, react: S.diff.react * 1.5 };
     ai.scan -= dt;
@@ -3266,6 +3368,7 @@ const Battle = (() => {
       q[0] += Math.sin(side) * ai.errY * k * 1.6; q[2] += Math.cos(side) * ai.errY * k * 1.6; q[1] += ai.errP * k * 1.4;
       const err = layGun(t, solve(muzzle(t), q, v, DRAG[t.type]).dir, dt);
       ai.react -= dt;
+      if (S.ambush && !S.alert) ai.react = rand(.4, 1.8); // chờ xe chỉ huy khai hỏa
       if (ai.react <= 0 && err < .012 && !t.atLimit && t.reload <= 0) {
         fire(t);
         ai.errY = ai.errY * .45 + rand(-1, 1) * D.err * .6;
@@ -3302,6 +3405,7 @@ const Battle = (() => {
       }
       if (ai.halt <= 0) goal = Math.hypot(ai.spot[0] - t.x, ai.spot[1] - t.z) > 8 ? ai.spot : null;
     }
+    if (S.order && t.team === S.player.team) goal = orderGoal(t, e);
     ai.halt -= dt;
     t.throttle = 0; t.steer = 0;
     if (ai.reverse > 0) { ai.reverse -= dt; t.throttle = -1; t.steer = .8; return; }
@@ -3466,6 +3570,8 @@ const Battle = (() => {
       if (t === S.player && before > 0 && t.reload <= 0) Sound.loaded();
       place(t);
     }
+    updateCover(dt);
+    if (S.ambush) updateAmbush();
     stepShells(dt);
     stepBarrage(dt);
     World.update(dt);
@@ -3613,7 +3719,8 @@ const Battle = (() => {
     const pdef = TANKS.find(t => t.id === playerId);
     if (!BIOMES[map]) { const all = Object.keys(BIOMES); map = all[Math.random() * all.length | 0]; }
     World.generate(1 + (Math.random() * 1e9 | 0), map);
-    Object.assign(S, { mark: null, markPos: null, tanks: [], shells: [], fires: [], parts: [], smokes: [], flashes: [], sparks: [], craters: [], tracks: [], report: null, messages: [], feed: [], diff: DIFF[diff], time: 0, over: null, shake: 0, hurtT: 0, stats: { shots: 0, hits: 0, kills: 0, works: 0, far: 0, pens: 0, taken: 0 }, hitMark: null, arty: 2, barrage: null, wave: defend ? 1 : 0, size, rest: 0, points: null, tickets: [TICKETS, TICKETS], endless: task === "3", goals: null, range: task === "5", limit: RAID_TIME });
+    Object.assign(S, { mark: null, markPos: null, tanks: [], shells: [], fires: [], parts: [], smokes: [], flashes: [], sparks: [], craters: [], tracks: [], report: null, messages: [], feed: [], diff: DIFF[diff], time: 0, over: null, shake: 0, hurtT: 0, stats: { shots: 0, hits: 0, kills: 0, works: 0, far: 0, pens: 0, taken: 0 }, hitMark: null, arty: 2, barrage: null, wave: defend ? 1 : 0, size, rest: 0, points: null, tickets: [TICKETS, TICKETS], endless: task === "3", goals: null, range: task === "5", limit: RAID_TIME, order: 0, cover: "", coverT: 0, ambush: null, alert: false });
+    if (task === "6") { setupAmbush(pdef, size); say("PHỤC KÍCH — nằm im chờ đoàn xe địch vào tầm. Đội chỉ bắn khi bạn khai hỏa!"); return; }
     if (capture) S.points = [["A", 230], ["B", 0], ["C", -230]].map(([name, x]) => {
       const z = rand(-60, 60);
       return { name, x, z, y: World.heightAt(x, z), r: ZONE, v: 0, owner: 0, contested: false };
@@ -3637,7 +3744,7 @@ const Battle = (() => {
     say(capture ? `${World.biome.name.toUpperCase()} — CHIẾM CỨ ĐIỂM: giữ A, B, C nhiều hơn địch!` : defend ? `${World.biome.name.toUpperCase()} — PHÒNG THỦ: trụ qua ${WAVES} đợt tấn công!` : `${World.biome.name.toUpperCase()} — tiêu diệt toàn bộ xe địch!`);
   }
 
-  return { S, callArtillery, WAVES, makeTank, place, DRAG, flightTime, setup, update, designate, predict, smoked, fire, fireMG, popSmoke, layGun, solve, muzzle, gunDir, sightPos, center, canSee, say, DEG, wrap };
+  return { S, callArtillery, WAVES, makeTank, place, DRAG, flightTime, setup, update, designate, predict, smoked, fire, fireMG, popSmoke, layGun, solve, muzzle, gunDir, sightPos, center, canSee, say, order, ORDERS, DEG, wrap };
 })();
 
 </script>
@@ -4089,6 +4196,7 @@ const HUD = (() => {
     bar(216, y0 + 46, 64, 9, p.fuel / 30, p.smokeOn ? "#ffe28a" : "#9fb0bc");
     if (!p.dead && !S.real && !S.range && !window.TOUCH) text(view.seen ? `⚠ BỊ LỘ — ${view.seen} xe địch đang thấy bạn` : view.hidden ? "◉ ĐANG ẨN TRONG KHÓI" : "Địch chưa thấy bạn", 20, y0 - 10, view.seen ? "#ff8a6a" : view.hidden ? "#9fe08a" : "#9aa88a", 14, "left", true);
     const dmg = [p.trackDmg > 0 && "XÍCH", p.engineDmg > 0 && "ĐỘNG CƠ", p.gunDmg > 0 && "PHÁO", p.gunnerT > 0 && "PHÁO THỦ", p.loaderT > 0 && "NẠP ĐẠN", p.driverT > 0 && "LÁI XE", p.fire > 0 && "ĐANG CHÁY"].filter(Boolean);
+    if (!p.dead && !S.range) text(`Đội${window.TOUCH ? "" : " (Q)"}: ${Battle.ORDERS[S.order]}${S.cover ? "   ◉ " + S.cover : ""}`, 20, window.TOUCH ? y0 + 142 : y0 - 32, S.cover ? "#9fe08a" : "#8cc8ff", 13, "left", true);
     text(dmg.length ? "Hỏng: " + dmg.join(", ") : "Xe ổn định", 20, y0 + 73, dmg.length ? "#ff6a55" : "#9aa88a", dmg.length > 2 ? 11 : 13);
     for (const [i, label, x] of [[3, "4 TÊN LỬA", 20], [4, "5 CHÁY", 118], [5, "6 C.PHÁ", 200]]) {
       if (i === 3 ? !p.def.atgm : p.def.team !== 0) continue;
@@ -4273,7 +4381,7 @@ const HUD = (() => {
     ["Lái xe", [["W ↑", "Tiến"], ["S ↓", "Lùi"], ["A ←", "Quay trái"], ["D →", "Quay phải"], ["Lăn chuột", "Kéo gần / xa máy quay"]]],
     ["Ngắm bắn", [["Chuột", "Xoay tháp pháo"], ["Chuột trái", "Bắn pháo"], ["F / E", "Súng máy (giữ)"], ["Chuột phải / Shift", "Vào, ra kính ngắm"], ["Lăn chuột", "Phóng đại (trong kính)"], ["Space", "Đo xa laser", p => !p.def.classic], ["Z / X", "Chỉnh cự ly bằng tay"]]],
     ["Đạn", [["1", "Xuyên giáp APFSDS"], ["2", "Nổ lõm HEAT"], ["3", "Nổ phá HE"], ["4", "Tên lửa 9M119", p => p.def.atgm], ["5", "Đạn cháy", p => p.def.team === 0], ["6", "Đạn công phá", p => p.def.team === 0]]],
-    ["Quan sát, phòng thân", [["T", "Ảnh nhiệt", p => !p.def.classic], ["N", "Kính hồng ngoại (đêm)", () => S.night], ["V / nút giữa", "Chỉ thị mục tiêu"], ["C", "Gọi pháo binh"], ["B", "Bật / tắt ổn định pháo"], ["G", "Lựu đạn khói", p => !p.def.classic], ["H", "Khói động cơ"], ["R", "Sửa xe, dập lửa"]]],
+    ["Quan sát, phòng thân", [["T", "Ảnh nhiệt", p => !p.def.classic], ["N", "Kính hồng ngoại (đêm)", () => S.night], ["V / nút giữa", "Chỉ thị mục tiêu"], ["Q", "Lệnh đội: theo, giữ, xung phong, đánh sườn"], ["C", "Gọi pháo binh"], ["B", "Bật / tắt ổn định pháo"], ["G", "Lựu đạn khói", p => !p.def.classic], ["H", "Khói động cơ"], ["R", "Sửa xe, dập lửa"]]],
     ["Hệ thống", [["Tab", "Ẩn / hiện bảng phím"], ["P / Esc", "Tạm dừng, cài đặt"], ["M", "Tắt / bật tiếng"], ["F11", "Toàn màn hình"]]],
   ];
   function keyTable(box, tank) {
@@ -4297,6 +4405,8 @@ const HUD = (() => {
     ["Đêm băng giá", "Đánh đêm trên tuyết, dùng kính hồng ngoại.", { map: "snow", weather: "0", tod: "1", task: "0", size: "5", diff: "1" }],
     ["Chốt giữ đèo núi", "Năm đợt địch tinh nhuệ.", { map: "mountain", weather: "0", tod: "0", task: "1", size: "5", diff: "2" }],
     ["Trận quyết định", "Đêm mưa, mỗi bên 7 xe, giành cứ điểm.", { map: "plain", weather: "1", tod: "1", task: "2", size: "7", diff: "2" }],
+    ["Phục kích đoàn xe", "Nằm im trong lùm cây, chờ đoàn xe vào tầm rồi khai hỏa.", { map: "forest", weather: "0", tod: "0", task: "6", size: "3", diff: "1" }],
+    ["Đánh trong phố", "Luồn lách giữa các dãy nhà, ra lệnh đội đánh sườn.", { map: "city", weather: "0", tod: "0", task: "0", size: "5", diff: "1" }],
   ];
   const CAMP = "thietgiap.chiendich";
   let stars = []; // số sao từng màn đã thắng
@@ -4498,6 +4608,7 @@ const HUD = (() => {
     if (e.code === "Space") lase();
     if (e.code === "KeyV") designate();
     if (e.code === "KeyC") artillery();
+    if (e.code === "KeyQ" && !e.repeat) { Battle.order(); Sound.beep(); }
     if (e.code === "KeyB") {
       view.stab = view.stab === false;
       Battle.say(view.stab ? "Ổn định pháo: BẬT" : "Ổn định pháo: TẮT — pháo lắc theo thân xe, nên dừng rồi bắn", view.stab ? "#9fe08a" : "#ffb04a");
