@@ -66,6 +66,7 @@ body.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout
 .tbtn { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre-line; width: 62px; height: 62px; border-radius: 50%; background: rgba(10,14,8,.5); border: 2px solid rgba(232,234,216,.4); font: 700 11px/1.3 "Segoe UI", Arial, sans-serif; }
 .tbtn.on { background: rgba(240,200,80,.75); color: #10140f; }
 .tbtn.fire { right: calc(20px + env(safe-area-inset-right)); bottom: 48px; width: 92px; height: 92px; font-size: 18px; border-color: #ff8a6a; background: rgba(150,40,20,.55); }
+.tbtn.fire.left { right: auto; left: calc(48px + env(safe-area-inset-left)); bottom: 168px; width: 80px; height: 80px; }
 .tbtn.mg { right: calc(128px + env(safe-area-inset-right)); bottom: 16px; }
 .tbtn.sight { right: calc(124px + env(safe-area-inset-right)); bottom: 92px; }
 .tbtn.laser { right: calc(42px + env(safe-area-inset-right)); bottom: 154px; }
@@ -254,6 +255,7 @@ if (window.TOUCH) addEventListener("DOMContentLoaded", () => {
 
   const button = (cls, label, down, up) => { const b = make(ui, "tbtn " + cls, label); hold(b, down, null, up); return b; };
   button("fire", "BẮN", () => GameInput.fire(true), () => GameInput.fire(false));
+  button("fire left", "BẮN", () => GameInput.fire(true), () => GameInput.fire(false)); // nút bắn thứ hai cho tay trái
   button("mg", "SÚNG MÁY", () => key("KeyF", true), () => key("KeyF", false));
   button("sight", "KÍNH", () => tap("ShiftLeft"));
   button("laser", "ĐO XA", () => tap("Space"));
@@ -4521,6 +4523,9 @@ const HUD = (() => {
     try { const r = glc.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* trình duyệt không cho khoá chuột */ }
   }
 
+  // iPhone không có khoá chuột: gọi thẳng document.exitPointerLock() sẽ lỗi và đơ game lúc hết trận
+  function unlock() { if (document.exitPointerLock) document.exitPointerLock(); }
+
   // người chơi bấm cò: bắn, rồi bật camera theo đạn nếu sắp trúng
   const DRIVE = ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"];
 
@@ -4560,7 +4565,7 @@ const HUD = (() => {
     for (const id of ["pause", "end"]) $(id).classList.add("hidden");
     $("menu").classList.remove("hidden");
     HUD.clear();
-    document.exitPointerLock();
+    unlock();
   }
   function pause(on) {
     if (mode !== (on ? "play" : "pause")) return;
@@ -4569,7 +4574,7 @@ const HUD = (() => {
     keyHelp();
     firing = false;
     for (const k in keys) delete keys[k];
-    if (on) { Sound.engine(-1); document.exitPointerLock(); } else lock();
+    if (on) { Sound.engine(-1); unlock(); } else lock();
   }
   document.querySelectorAll("[data-snd]").forEach(b => b.onclick = () => Sound.demo(b.dataset.snd));
   $("start").onclick = start;
@@ -5020,7 +5025,7 @@ const HUD = (() => {
     mode = "end";
     keyHelp();
     Sound.engine(-1);
-    document.exitPointerLock();
+    unlock();
     const s = S.stats;
     $("endTitle").textContent = S.points ? (S.over.win ? "CHIẾN THẮNG" : "THẤT BẠI — HẾT ĐIỂM QUÂN") : S.endless ? `SINH TỒN — TỚI ĐỢT ${S.wave}` : S.goals && !S.player.dead && !S.over.win ? "HẾT GIỜ" : S.over.win ? (S.wave ? "GIỮ VỮNG TRẬN ĐỊA" : "CHIẾN THẮNG") : "XE CỦA BẠN BỊ TIÊU DIỆT";
     const stars_ = S.over.win ? 1 + (S.player.hp > S.player.maxHp * .5) + (s.shots > 0 && s.hits / s.shots >= .5) : 0;
@@ -5049,12 +5054,12 @@ const HUD = (() => {
   }
 
   function frame(now) {
+    requestAnimationFrame(frame); // hẹn khung sau trước, lỡ có lỗi thì game vẫn không đứng hình
     const dt = Math.min(.05, (now - last) / 1000 || 0);
     last = now;
     if (mode === "play") { step(dt); keepSmooth(dt); }
     if (mode !== "menu") render();
     else showroom(dt);
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
