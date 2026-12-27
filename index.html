@@ -354,10 +354,11 @@ const MG = 9; // loại đạn súng máy
 for (const t of TANKS) if (["t72", "t90", "t14"].includes(t.id)) { t.atgm = true; t.pen.push(900); t.vel.push(350); }
 // đạn cháy và đạn công phá: chỉ xe Nga / Liên Xô (số liệu đặt cho lối chơi)
 for (const t of TANKS) if (t.team === 0 && !t.cls) { t.pen[4] = 30; t.vel[4] = 850; t.pen[5] = 150; t.vel[5] = 800; }
+// err, react: đồng đội ta; foeErr, foeReact: địch ngắm lệch (m) và phản ứng (s); dmg: sát thương lên xe mình; rack: khả năng bị nổ khoang đạn
 const DIFF = [
-  { err: 2.6, react: 3.2, dmg: .6, autoLead: true },
-  { err: 1.5, react: 2.2, dmg: .85, autoLead: false },
-  { err: .8, react: 1.3, dmg: 1, autoLead: false },
+  { err: 2.6, react: 3.2, foeErr: 7, foeReact: 6.5, dmg: .35, rack: 0, autoLead: true },
+  { err: 1.5, react: 2.2, foeErr: 3.6, foeReact: 4.4, dmg: .6, rack: .4, autoLead: false },
+  { err: .8, react: 1.3, foeErr: 1.7, foeReact: 2.4, dmg: .9, rack: 1, autoLead: false },
 ];
 
 // Địa hình. amp: độ cao [đồi lớn, gò vừa, gợn nhỏ]; ridge: dãy núi; trees/bushes: mật độ; look: 0 cỏ, 1 tuyết, 2 cát
@@ -3016,7 +3017,7 @@ const Battle = (() => {
       if (mine) say(`XUYÊN GIÁP ${faceName}! ${Math.round(range)} m`, "#9fe08a");
       if (me) say(`Bị xuyên ${faceName}!`, "#ff7a6a");
       const rack = { t54: .38, t72: .3, t90: .2, t14: .04 }[t.def.id] ?? .08;
-      if ((face > 0 || h.part === "turret") && Math.random() < rack) { destroy(t, by, true); if (mine) S.report.outcome = "XUYÊN GIÁP — NỔ KHOANG ĐẠN"; return; }
+      if ((face > 0 || h.part === "turret") && Math.random() < rack * (me ? S.diff.rack : 1)) { destroy(t, by, true); if (mine) S.report.outcome = "XUYÊN GIÁP — NỔ KHOANG ĐẠN"; return; }
       if (h.part === "hull" && face === 2 && Math.random() < .7) { t.engineDmg = 12; if (mine) say("Hỏng động cơ địch"); }
       else if (h.part === "hull" && face === 1 && Math.random() < .5) { t.trackDmg = 10; if (mine) say("Đứt xích địch"); }
       else if (h.part === "turret" && Math.random() < .35) { t.gunDmg = 6; if (mine) say("Kẹt cơ cấu xoay tháp địch"); }
@@ -3024,7 +3025,7 @@ const Battle = (() => {
       if (!by.def.dmg || shell.type === 3 || Math.random() < .2) woundCrew(t, h.part, me, mine);
     }
     if (t.hp <= 0) { destroy(t, by, false); if (mine) S.report.outcome = "XUYÊN GIÁP — TIÊU DIỆT"; }
-    else if (!me && t.ai) { t.ai.target = by; t.ai.react = S.diff.react * .6; }
+    else if (!me && t.ai) { t.ai.target = by; t.ai.react = (t.team === S.player.team ? S.diff.react : S.diff.foeReact) * .6; }
   }
 
   // đạn xuyên vào khoang có thể loại một người; đồng đội mất một lúc mới thế chỗ
@@ -3387,7 +3388,7 @@ const Battle = (() => {
       return;
     }
     // địch ngắm kém và phản ứng chậm hơn đồng đội ta, để người chơi có cơ hội ra tay trước
-    const D = t.team === S.player.team ? S.diff : { err: S.diff.err * 1.7, react: S.diff.react * 1.5 };
+    const D = t.team === S.player.team ? S.diff : { err: S.diff.foeErr, react: S.diff.foeReact };
     ai.scan -= dt;
     if (ai.scan <= 0) {
       ai.scan = .5 + Math.random() * .4;
