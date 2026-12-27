@@ -66,7 +66,7 @@ body.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout
 .tbtn { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre-line; width: 62px; height: 62px; border-radius: 50%; background: rgba(10,14,8,.5); border: 2px solid rgba(232,234,216,.4); font: 700 11px/1.3 "Segoe UI", Arial, sans-serif; }
 .tbtn.on { background: rgba(240,200,80,.75); color: #10140f; }
 .tbtn.fire { right: calc(20px + env(safe-area-inset-right)); bottom: 48px; width: 92px; height: 92px; font-size: 18px; border-color: #ff8a6a; background: rgba(150,40,20,.55); }
-.tbtn.fire.left { right: auto; left: calc(48px + env(safe-area-inset-left)); bottom: 168px; width: 80px; height: 80px; }
+.tbtn.fire.left { right: auto; left: calc(10px + env(safe-area-inset-left)); bottom: max(176px, min(206px, calc(100vh - 196px))); width: 80px; height: 80px; }
 .tbtn.mg { right: calc(128px + env(safe-area-inset-right)); bottom: 16px; }
 .tbtn.sight { right: calc(124px + env(safe-area-inset-right)); bottom: 92px; }
 .tbtn.laser { right: calc(42px + env(safe-area-inset-right)); bottom: 154px; }
