@@ -324,22 +324,22 @@ const TANKS = [
   // dmg: hệ số sát thương mỗi phát; ammo: số viên xuyên giáp, nổ lõm, nổ phá
   { id: "bmp3", cls: "ifv", cal: 30, dmg: .2, ammo: [180, 0, 220], missiles: 6, mreload: 8, atgm: true, hpt: 28, name: "BMP-3", side: "NGA", team: 0, hp: 62, speed: 70, reload: .35, traverse: 55, down: -6, up: 45,
     armor: { hull: [110, 55, 30], turret: [130, 70, 35] }, pen: [115, 0, 14, 750], vel: [1150, 900, 900, 320],
-    note: "Xe chiến đấu bộ binh: pháo 30 mm bắn liên thanh (giữ nút bắn), tên lửa diệt tăng. Giáp mỏng.", style: "ifv", color: [.23, .30, .17] },
+    note: "Xe chiến đấu bộ binh: pháo 30 mm bắn liên thanh (giữ nút bắn), tên lửa diệt tăng. Giáp mỏng.", style: "bmp3", color: [.23, .30, .17] },
   { id: "bradley", cls: "ifv", cal: 25, dmg: .18, ammo: [210, 0, 240], missiles: 7, mreload: 8, atgm: true, hpt: 20, name: "M2A3 Bradley", side: "MỸ", team: 1, hp: 72, speed: 61, reload: .3, traverse: 60, down: -10, up: 45,
     armor: { hull: [140, 70, 35], turret: [160, 85, 40] }, pen: [110, 0, 12, 850], vel: [1350, 900, 950, 300],
-    note: "Pháo 25 mm và tên lửa TOW. Nhanh, quét xe nhẹ rất tốt, sợ đạn tăng.", style: "ifv", color: [.60, .50, .32] },
+    note: "Pháo 25 mm và tên lửa TOW. Nhanh, quét xe nhẹ rất tốt, sợ đạn tăng.", style: "bradley", color: [.60, .50, .32] },
   { id: "puma", cls: "ifv", cal: 30, dmg: .2, ammo: [170, 0, 220], missiles: 4, mreload: 8, atgm: true, hpt: 27, name: "Puma IFV", side: "NATO · ĐỨC", team: 1, hp: 78, speed: 70, reload: .32, traverse: 60, down: -10, up: 45,
     armor: { hull: [170, 90, 40], turret: [180, 100, 45] }, pen: [130, 0, 14, 800], vel: [1400, 900, 950, 320],
-    note: "Thiết giáp được bảo vệ tốt nhất, pháo 30 mm và tên lửa Spike.", style: "ifv", color: [.27, .33, .23] },
+    note: "Thiết giáp được bảo vệ tốt nhất, pháo 30 mm và tên lửa Spike.", style: "puma", color: [.27, .33, .23] },
   { id: "msta", cls: "spg", cal: 152, ammo: [0, 8, 34], hpt: 17, name: "2S19 Msta-S", side: "NGA", team: 0, hp: 70, speed: 60, reload: 8.0, traverse: 16, down: -3, up: 45,
     armor: { hull: [80, 45, 25], turret: [90, 50, 30] }, pen: [0, 320, 95], vel: [800, 800, 720],
-    note: "Pháo tự hành 152 mm: đạn nổ sát thương cả cụm, gọi 5 loạt pháo gián tiếp (C). Giáp rất mỏng, đứng xa mà bắn.", style: "spg", color: [.23, .29, .16] },
+    note: "Pháo tự hành 152 mm: đạn nổ sát thương cả cụm, gọi 5 loạt pháo gián tiếp (C). Giáp rất mỏng, đứng xa mà bắn.", style: "msta", color: [.23, .29, .16] },
   { id: "m109", cls: "spg", cal: 155, ammo: [0, 8, 34], hpt: 15, name: "M109A7 Paladin", side: "MỸ", team: 1, hp: 68, speed: 56, reload: 8.0, traverse: 16, down: -3, up: 45,
     armor: { hull: [75, 45, 25], turret: [85, 50, 30] }, pen: [0, 320, 95], vel: [800, 800, 700],
-    note: "Pháo tự hành 155 mm: hoả lực cực mạnh, gọi 5 loạt pháo gián tiếp (C). Đừng để địch áp sát.", style: "spg", color: [.60, .51, .33] },
+    note: "Pháo tự hành 155 mm: hoả lực cực mạnh, gọi 5 loạt pháo gián tiếp (C). Đừng để địch áp sát.", style: "m109", color: [.60, .51, .33] },
   { id: "pzh", cls: "spg", cal: 155, ammo: [0, 8, 34], hpt: 17, name: "PzH 2000", side: "NATO · ĐỨC", team: 1, hp: 80, speed: 60, reload: 6.8, traverse: 18, down: -3, up: 45,
     armor: { hull: [100, 55, 30], turret: [110, 60, 35] }, pen: [0, 330, 100], vel: [820, 820, 750],
-    note: "Pháo tự hành nạp đạn nhanh nhất, 155 mm, gọi 5 loạt pháo gián tiếp (C).", style: "spg", color: [.27, .33, .23] },
+    note: "Pháo tự hành nạp đạn nhanh nhất, 155 mm, gọi 5 loạt pháo gián tiếp (C).", style: "pzh", color: [.27, .33, .23] },
 ];
 const AMMO = [
   { key: "APFSDS", name: "Xuyên giáp", count: 24, color: [1, .85, .4] },
@@ -1328,11 +1328,153 @@ const Models = (() => {
   const shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
   const RUBBER = [.085, .083, .078], TRACK = [.25, .23, .2], STEEL = [.2, .2, .19], GLASS = [.1, .2, .26], WOOD = [.33, .23, .13];
 
+  // Xe thiết giáp và pháo tự hành: mỗi xe một thân, tháp, nòng riêng.
+  // wheels, wr: số và cỡ bánh chịu nặng; skirt: chiều cao giáp váy (0 = hở bánh); mark: chỗ kẻ số trên tháp
+  const dim = (w, len, y1, tw, th, z0, z1, gunZ, gunY, gunLen) =>
+    ({ hull: { w, len, y0: .35, y1 }, turretY: y1, turret: { w: tw, h: th, z0, z1 }, gunZ, gunY, gunLen });
+  const LIGHT = {
+    bmp3: { dims: dim(3.2, 6.8, 1.55, 2.1, .58, -1.0, 1.0, .85, .28, 3.9), wheels: 6, wr: .36, skirt: .2, mark: .95 },
+    bradley: { dims: dim(3.2, 6.4, 2.05, 1.9, .78, -1.0, 1.0, .85, .36, 2.9), wheels: 6, wr: .38, skirt: .55, mark: 1.0 },
+    puma: { dims: dim(3.5, 7.2, 1.9, 1.9, .86, -1.35, 1.0, .9, .42, 3.3), wheels: 6, wr: .4, skirt: .82, mark: .98 },
+    msta: { dims: dim(3.4, 7.0, 1.5, 3.0, 1.35, -2.0, 1.4, 1.3, .7, 6.6), wheels: 6, wr: .43, skirt: .32, mark: 1.55 },
+    m109: { dims: dim(3.15, 6.6, 1.75, 3.1, 1.25, -3.0, .7, .62, .62, 5.6), wheels: 7, wr: .37, skirt: 0, mark: 1.55 },
+    pzh: { dims: dim(3.55, 7.9, 1.75, 3.4, 1.45, -3.1, .8, .72, .72, 7.6), wheels: 7, wr: .39, skirt: .45, mark: 1.72 },
+  };
+
+  // thân trên, nắp, lưới tản nhiệt... của xe hạng nhẹ
+  function lightHull(s, k) {
+    const { hull, box, wedge, L, W, top, c, c2, c3 } = k;
+    const grille = (x, z, w, n) => { for (let i = 0; i < n; i++) box(hull, x, top + .03, z + i * .15, w, .035, .065, STEEL, 2); };
+    const hatch = (x, z, r = .34) => { Geo.m = 1; Geo.cyl(hull, "y", [x, top + .05, z], r, .1, c3, 16); for (let i = -1; i <= 1; i++) box(hull, x + i * .2, top + .11, z + r, .15, .09, .1, GLASS, 7); };
+    const lock = z => { for (const x of [-.45, .45]) rail(hull, [x, top - .1, z], [x * .3, top + .55, z], .05); box(hull, 0, top + .57, z, .5, .1, .14, STEEL, 2); }; // giá đỡ nòng khi hành quân
+    wedge(hull, 0, .42, 1.1, W - 1.35, -L / 2 + .5, L / 2 - .9, W - 1.3, -L / 2 + .1, L / 2, c2);
+    if (s === "bmp3") { // mũi thuyền dài, thấp; tấm chắn sóng; hai súng máy mũi; vòi đẩy nước
+      wedge(hull, 0, 1.1, top, W - .15, -L / 2 + .05, L / 2 + .18, W - .55, -L / 2 + .15, L / 2 - 2.3, c);
+      wedge(hull, 0, 1.12, 1.3, W - .6, L / 2 - .5, L / 2 + .12, W - .8, L / 2 - 1.0, L / 2 - .55, c2);
+      for (const x of [-1.15, 1.15]) rail(hull, [x, 1.34, L / 2 - .9], [x, 1.34, L / 2 - .1], .045);
+      for (const x of [-.6, .6]) { box(hull, x, top + .09, -L / 2 + 1.1, .85, .18, 1.6, c, 1, .07); Geo.m = 2; Geo.cyl(hull, "z", [x * 1.6, .78, -L / 2 - .02], .22, .2, STEEL, 16); }
+      grille(0, -L / 2 + 2.1, 1.7, 3); hatch(0, L / 2 - 2.6);
+    } else if (s === "bradley") { // thân cao dạng hộp, giáp ốp bắt bulông, cửa đổ quân sau
+      wedge(hull, 0, 1.1, top, W - .1, -L / 2, L / 2, W - .35, -L / 2 + .05, L / 2 - 2.0, c);
+      for (const x of [-1, 1]) for (let i = 0; i < 4; i++) {
+        const z = -L / 2 + .75 + i * 1.0;
+        box(hull, x * (W / 2 - .08), 1.45, z, .08, .55, .92, i % 2 ? c2 : c);
+        for (const dz of [-.32, .32]) for (const dy of [-.18, .18]) box(hull, x * (W / 2 - .02), 1.45 + dy, z + dz, .05, .06, .06, STEEL, 2);
+      }
+      box(hull, 0, 1.3, -L / 2 - .06, 1.9, 1.35, .14, c2, 1, .08); box(hull, .35, 1.3, -L / 2 - .15, .7, .95, .05, c);
+      hatch(.75, L / 2 - 2.35); grille(-.75, L / 2 - 2.75, .9, 5);
+    } else if (s === "puma") { // giáp mô đun dày, góc cạnh, váy che gần hết bánh
+      wedge(hull, 0, 1.1, top, W, -L / 2, L / 2, W - .7, -L / 2 + .25, L / 2 - 2.0, c);
+      for (const x of [-1, 1]) for (let i = 0; i < 5; i++) {
+        const z = -L / 2 + .8 + i * 1.33;
+        wedge(hull, x * (W / 2 + .12), 1.15, 1.5, .16, z - .62, z + .62, .08, z - .55, z + .45, i % 2 ? c2 : c3);
+      }
+      for (const x of [-.7, .7]) box(hull, x, top + .08, -L / 2 + 1.0, .95, .16, 1.5, c2, 1, .06);
+      box(hull, 0, 1.25, -L / 2 - .08, 2.2, 1.1, .16, c2, 1, .1);
+      hatch(.8, L / 2 - 2.3); grille(-.75, L / 2 - 2.65, .9, 4);
+    } else if (s === "msta") { // thân kiểu T-80, giá đỡ nòng trên mũi, khúc gỗ sau đuôi
+      wedge(hull, 0, 1.1, top, W - .15, -L / 2 + .05, L / 2, W - .3, -L / 2 + .15, L / 2 - 2.0, c);
+      lock(L / 2 - 1.3); hatch(0, L / 2 - 2.15, .3); grille(0, -L / 2 + .25, 2.2, 6);
+      Geo.m = 8; Geo.cyl(hull, "x", [0, .95, -L / 2 - .2], .18, 2.8, WOOD, 10);
+      box(hull, -1.1, 1.3, -L / 2 - .08, .7, .3, .24, c2);
+    } else if (s === "m109") { // thân nhôm vuông, động cơ đặt trước, hai lưỡi cày giữ xe sau đuôi
+      wedge(hull, 0, 1.1, top, W - .1, -L / 2, L / 2, W - .1, -L / 2, L / 2 - 1.0, c);
+      lock(L / 2 - .95); hatch(.8, L / 2 - 1.7); grille(-.6, L / 2 - 2.2, 1.3, 6);
+      for (const x of [-.95, .95]) {
+        rail(hull, [x, 1.05, -L / 2], [x, .62, -L / 2 - .55], .07);
+        box(hull, x, .5, -L / 2 - .58, .75, .5, .1, STEEL, 2);
+      }
+      box(hull, 0, 1.25, -L / 2 - .05, 1.1, .85, .12, c2, 1, .05);
+    } else { // PzH 2000: thân dài, động cơ trước, chắn bùn cao su lớn
+      wedge(hull, 0, 1.1, top, W, -L / 2, L / 2, W - .25, -L / 2 + .05, L / 2 - 1.75, c);
+      lock(L / 2 - 1.15); hatch(.85, L / 2 - 1.95); grille(-.7, L / 2 - 2.5, 1.2, 6);
+      for (const x of [-1, 1]) { box(hull, x * (W / 2 - .32), .72, L / 2 + .1, .66, .5, .04, RUBBER, 0); box(hull, x * (W / 2 - .32), .72, -L / 2 - .1, .66, .5, .04, RUBBER, 0); }
+    }
+  }
+
+  function lightTurret(s, k) {
+    const { turret, box, wedge, H, c, c2, c3 } = k;
+    const sight = (x, y, z, w = .34, h = .3) => { box(turret, x, y, z, w, h, .4, c2); box(turret, x, y + .02, z + .21, w * .72, h * .55, .02, GLASS, 7); };
+    const mast = (x, z, h) => { Geo.m = 1; Geo.cyl(turret, "y", [x, H + h / 2, z], .13, h, c2, 14); sight(x, H + h + .12, z, .36, .26); };
+    if (s === "bmp3") { // tháp dẹt, vát đều bốn phía
+      wedge(turret, 0, .05, H, 2.1, -1.0, 1.0, 1.25, -.68, .42, c, 1, .09);
+      sight(-.42, H + .14, .1); sight(.5, H + .12, -.1, .3, .24);
+      box(turret, 0, .26, .9, .62, .4, .34, c2);
+    } else if (s === "bradley") { // tháp lệch phải, giàn phóng TOW hai ống bên trái
+      wedge(turret, -.1, .05, H, 1.85, -1.0, 1.0, 1.6, -.95, .55, c, 1, .06);
+      box(turret, 1.12, .55, -.15, .44, .48, 1.35, c2, 1, .05);
+      Geo.m = 0; for (const y of [.44, .66]) Geo.cyl(turret, "z", [1.12, y, .54], .095, .03, RUBBER, 12);
+      sight(-.55, H + .18, .3, .5, .36);
+      for (const y of [.25, .6]) rail(turret, [-.9, y, -1.25], [.7, y, -1.25]);
+      for (let x = -.9; x <= .71; x += .4) rail(turret, [x, .2, -1.25], [x, .62, -1.25]);
+      box(turret, -.1, .4, -1.13, 1.3, .36, .2, [.28, .26, .17], 0, .08);
+    } else if (s === "puma") { // tháp không người cao, góc cạnh; hộp tên lửa Spike; kính toàn cảnh
+      wedge(turret, 0, .05, H, 1.9, -1.35, 1.0, 1.25, -1.2, .35, c, 1, .08);
+      box(turret, 1.02, .66, -.45, .36, .42, 1.15, c2, 1, .06);
+      Geo.m = 0; Geo.cyl(turret, "z", [1.02, .66, .14], .11, .03, RUBBER, 12);
+      mast(-.45, -.55, .42); sight(.35, H + .15, .1);
+      box(turret, 0, .42, -1.45, 1.5, .5, .3, c3, 1, .08);
+    } else if (s === "msta") { // tháp khổng lồ, mái vát tròn, hòm đồ hai bên
+      wedge(turret, 0, .05, H * .58, 3.0, -2.0, 1.4, 3.0, -2.0, 1.15, c, 1, .12);
+      wedge(turret, 0, H * .58, H, 3.0, -2.0, 1.15, 2.2, -1.8, .35, c, 1, .14);
+      box(turret, 0, .68, 1.3, .9, .85, .34, c2, 1, .12);
+      for (const k of [-1, 1]) for (const z of [-1.45, -.6]) box(turret, k * 1.6, .42, z, .24, .42, .72, c2, 1, .06);
+      box(turret, 0, .55, -2.08, 1.0, .7, .2, c2, 1, .06);
+      Geo.m = 1; Geo.cyl(turret, "z", [1.0, H - .2, .75], .2, .26, c2, 16); Geo.m = 7; Geo.cyl(turret, "z", [1.0, H - .2, .89], .16, .03, GLASS, 16); // đèn chiếu
+      sight(-1.0, H + .12, .1);
+    } else if (s === "m109") { // tháp hộp nhôm nằm hẳn phía sau, cửa hông, vòng súng trưởng xe
+      wedge(turret, 0, .05, H, 3.1, -3.0, .7, 2.7, -2.92, .25, c, 1, .05);
+      for (const k of [-1, 1]) { box(turret, k * 1.5, .5, -1.0, .07, .72, .62, c2); box(turret, k * 1.56, .5, -.82, .04, .07, .18, STEEL, 2); }
+      for (const x of [-.55, .55]) box(turret, x, .55, -3.02, .9, .9, .08, c2, 1, .04);
+      Geo.m = 1; Geo.cyl(turret, "y", [-.62, H + .16, -.95], .48, .28, c2, 18);
+      box(turret, -.62, H + .5, -.5, .8, .42, .06, c3); // lá chắn súng
+      box(turret, 0, .62, .66, 1.0, .8, .3, c2, 1, .1);
+    } else { // PzH 2000: tháp dài, mặt trước dốc, giáp nóc ô vuông, rađa đo sơ tốc trên nòng
+      wedge(turret, 0, .05, H, 3.4, -3.1, .8, 3.1, -3.05, -.15, c, 1, .06);
+      for (let i = -3; i <= 3; i++) for (let j = 0; j < 5; j++) if (Math.abs(i) > 1 || j > 2) box(turret, i * .42, H + .06, -2.75 + j * .5, .36, .1, .42, (i + j) % 2 ? c2 : c3, 1, .03);
+      for (const k of [-1, 1]) for (let i = 0; i < 3; i++) box(turret, k * 1.68, .55, -2.55 + i * .85, .08, .8, .76, i % 2 ? c2 : c);
+      box(turret, 0, .6, -3.16, 1.3, 1.0, .12, c2, 1, .05);
+      box(turret, 0, 1.28, .2, .5, .22, .5, c3, 1, .06);
+      sight(1.05, H + .2, -.45);
+    }
+  }
+
+  function lightGun(s, k) {
+    const { gun, box, gl, c, c2 } = k;
+    const tube = (z, r, len, col = c2, r2 = r, x = 0) => { Geo.m = 1; Geo.cyl(gun, "z", [x, 0, z], r, len, col, 18, r2); };
+    let bore = .03;
+    if (s === "bmp3") { // pháo 100 mm ngắn và pháo 30 mm đặt song song
+      tube(gl * .39, .11, gl * .78, c, .095); tube(gl * .5, .145, .42); tube(gl * .78 - .06, .12, .12);
+      tube(gl / 2, .045, gl, c2, .038, .23); tube(.75, .075, .5, c2, .075, .23); tube(gl - .1, .065, .18, c2, .065, .23);
+      bore = .022;
+    } else if (s === "bradley") { // pháo xích 25 mm, loa che lửa có khe
+      tube(gl / 2, .05, gl, c2, .042); tube(.55, .11, .7, c);
+      for (let i = 0; i < 3; i++) tube(gl - .06 - i * .11, .085, .055);
+      tube(.6, .035, .7, c2, .035, -.22);
+    } else if (s === "puma") { // vỏ bọc nhiệt dày, đầu nòng có bộ lập trình ngòi nổ
+      tube(gl * .3, .13, gl * .6, c, .11); tube(gl * .78, .065, gl * .4, c2, .055); tube(gl - .2, .1, .4, c2);
+      for (const z of [gl * .18, gl * .42]) tube(z, .145, .08);
+    } else if (s === "msta") { // bầu hút khói giữa nòng, loa hãm lùi hai tầng
+      tube(gl / 2, .165, gl, c, .13); tube(gl * .56, .25, .8); tube(.6, .22, .9);
+      for (const z of [gl - .42, gl - .08]) tube(z, .28, .14);
+      tube(gl - .25, .15, .4, c); bore = .09;
+    } else if (s === "m109") { // nòng ngắn mập, bầu hút khói sát miệng, loa hãm lùi hộp
+      tube(gl / 2, .18, gl, c, .145); tube(.55, .24, .8); tube(gl * .76, .24, .65);
+      box(gun, 0, 0, gl - .24, .48, .34, .42, c2, 1, .09);
+      for (const x of [-.25, .25]) box(gun, x, 0, gl - .24, .02, .22, .2, RUBBER, 0);
+      bore = .095;
+    } else { // nòng 52 lần cỡ rất dài, loa hãm lùi nhiều khe
+      tube(gl / 2, .165, gl, c, .12); tube(gl * .5, .215, .75); tube(.7, .23, 1.1);
+      for (let i = 0; i < 6; i++) tube(gl - .08 - i * .17, .205, .085);
+      tube(gl - .5, .15, .95, c); bore = .095;
+    }
+    Geo.m = 0; Geo.cyl(gun, "z", [0, 0, gl + .002], bore, .02, [.015, .015, .015], 16);
+  }
+
   // Kích thước va chạm dùng chung với hình vẽ
   function dims(style) {
     if (style === "t54") return { hull: { w: 3.3, len: 6.4, y0: .35, y1: 1.45 }, turretY: 1.45, turret: { w: 2.45, h: .78, z0: -1.3, z1: 1.35 }, gunZ: 1.15, gunY: .36, gunLen: 4.8 };
-    if (style === "ifv") return { hull: { w: 3.2, len: 6.6, y0: .35, y1: 1.85 }, turretY: 1.85, turret: { w: 1.9, h: .62, z0: -1.0, z1: .95 }, gunZ: .9, gunY: .3, gunLen: 3.3 };
-    if (style === "spg") return { hull: { w: 3.5, len: 7.4, y0: .35, y1: 1.6 }, turretY: 1.6, turret: { w: 3.1, h: 1.4, z0: -2.6, z1: 1.0 }, gunZ: 1.0, gunY: .75, gunLen: 7.0 };
+    if (LIGHT[style]) return LIGHT[style].dims;
     const ru = style.startsWith("ru") || style === "t14";
     return {
       hull: { w: ru ? 3.6 : 3.75, len: style === "chal" ? 8.0 : ru ? 7.0 : 7.7, y0: .35, y1: ru ? 1.55 : 1.75 },
@@ -1432,8 +1574,7 @@ const Models = (() => {
     }
   }
   function markings(turret, t, s, T) {
-    const light = s === "ifv" || s === "spg";
-    const x = light ? dims(s).turret.w / 2 + .05 : s === "t54" ? 1.24 : s === "t14" ? 1.37 : s === "ru72" || s === "ru90" ? 1.4 : s === "leo" ? 1.52 : 1.57;
+    const x = LIGHT[s] ? LIGHT[s].mark : s === "ru90" ? 1.44 : s === "t54" ? 1.24 : s === "t14" ? 1.37 : s === "ru72" ? 1.4 : s === "leo" ? 1.52 : 1.57;
     const y = s === "t14" ? .4 : .34, z = s === "t54" ? -.15 : s === "t14" ? -.6 : -.55;
     const code = String(100 + [...t.id].reduce((a, ch) => a * 7 + ch.charCodeAt(0), 3) % 800);
     for (const k of [-1, 1]) {
@@ -1456,7 +1597,9 @@ const Models = (() => {
     const wedge = (o, x, y0, y1, w0, a0, b0, w1, a1, b1, col, mat = 1, bv) => { Geo.m = mat; Geo.wedge(o, x, y0, y1, w0, a0, b0, w1, a1, b1, col, bv); };
 
     // xích + bánh chịu nặng
-    const wheels = old ? 5 : ru ? 6 : 7, wr = old ? .45 : ru ? .42 : .38;
+    const light = LIGHT[s], k = { hull, turret, gun, box: null, wedge: null, L, W, top, c, c2, c3, H: d.turret.h, gl: d.gunLen };
+    k.box = box; k.wedge = wedge;
+    const wheels = light ? light.wheels : old ? 5 : ru ? 6 : 7, wr = light ? light.wr : old ? .45 : ru ? .42 : .38;
     for (const side of [-1, 1]) {
       const x = side * (W / 2 - .32);
       track(hull, x, L);
@@ -1473,13 +1616,13 @@ const Models = (() => {
       wedge(hull, x, .86, 1.18, .72, -L / 2 - .06, -L / 2 + .06, .72, -L / 2 + .12, -L / 2 + .26, c2);
       box(hull, x, .98, L / 2 + .03, .6, .3, .03, RUBBER, 0);
       // giáp váy từng tấm
-      const n = ru ? 7 : 6, seg = (L - 1) / n, hgt = s === "leo" || s === "chal" ? .66 : .48;
-      for (let i = 0; i < n && !old; i++) {
+      const n = ru ? 7 : 6, seg = (L - 1) / n, hgt = light ? light.skirt : s === "leo" || s === "chal" ? .66 : .48;
+      for (let i = 0; i < n && !old && hgt; i++) {
         const z = -L / 2 + .55 + seg * (i + .5), x2 = side * (W / 2 + .03);
         box(hull, x2, 1.17 - hgt / 2, z, .07, hgt, seg - .035, i % 3 === 1 ? c2 : c);
         for (const dz of [-.3, .3]) box(hull, x2 + side * .045, 1.08, z + dz * seg, .03, .06, .06, STEEL, 2);
         if (ru && s !== "t14" && i > n - 4) box(hull, x2 + side * .09, .95, z, .1, .3, seg - .12, c3);
-        if (!ru || s === "t14") box(hull, x2, .93 - hgt / 2, z, .04, .2, seg - .1, RUBBER, 0);
+        if (!light && (!ru || s === "t14")) box(hull, x2, .93 - hgt / 2, z, .04, .2, seg - .1, RUBBER, 0);
       }
       // hòm dụng cụ, dụng cụ trên chắn bùn
       box(hull, x, 1.3, -L / 2 + 1.1, .6, .24, 1.0, c2);
@@ -1496,6 +1639,8 @@ const Models = (() => {
       for (const z of [L / 2 + .02, -L / 2 - .02]) box(hull, side * .8, .8, z, .1, .22, .14, STEEL, 2);
     }
 
+    if (light) lightHull(s, k);
+    else {
     // thân: đầu vát
     wedge(hull, 0, .42, 1.1, W - 1.35, -L / 2 + .5, L / 2 - .9, W - 1.3, -L / 2 + .1, L / 2, c2);
     wedge(hull, 0, 1.1, top, W - .15, -L / 2 + .05, L / 2, W - .3, -L / 2 + .15, L / 2 - (ru ? 1.9 : 1.6), c);
@@ -1529,10 +1674,28 @@ const Models = (() => {
       Geo.m = 8; Geo.cyl(hull, "x", [x * .9, .9, -L / 2 - .2], .15, 1.3, WOOD, 10);
     }
 
+    }
+
     // ---------- tháp pháo ----------
     const T = d.turret, H = T.h;
-    Geo.m = 1; Geo.cyl(turret, "y", [0, .03, 0], ru ? 1.15 : 1.3, .1, c2, 28);
-    if (s === "ru72" || s === "ru90" || old) {
+    Geo.m = 1; Geo.cyl(turret, "y", [0, .03, 0], light ? T.w * .42 : ru ? 1.15 : 1.3, .1, c2, 28);
+    if (light) lightTurret(s, k);
+    else if (s === "ru90") { // T-90M: tháp hàn góc cạnh, giáp Relikt hình mũi tên, khoang đạn sau đuôi bọc lồng
+      wedge(turret, 0, .06, H, 2.6, -1.25, .55, 2.1, -1.15, .25, c, 1, .09);
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 4; i++) {
+          const x = side * (.42 + i * .27), z = 1.42 - i * .24;
+          wedge(turret, x, .07, H * .55, .25, z - .75, z, .24, z - .8, z - .3, i % 2 ? c2 : c3);
+          wedge(turret, x, H * .55, H * .96, .25, z - .8, z - .3, .22, z - .95, z - .7, i % 2 ? c3 : c);
+        }
+        box(turret, side * 1.34, .36, -.55, .12, .5, 1.1, c2);
+      }
+      box(turret, 0, .38, -1.6, 2.3, .6, .72, c2, 1, .06);
+      for (let i = -5; i <= 5; i++) box(turret, i * .22, .36, -2.06, .035, .56, .05, STEEL, 2);
+      for (const y of [.1, .38, .66]) rail(turret, [-1.18, y, -2.08], [1.18, y, -2.08]);
+      box(turret, -.55, H + .3, -.15, .34, .4, .34, c2); box(turret, -.55, H + .36, .03, .24, .2, .03, GLASS, 7);
+      box(turret, .62, H + .16, .15, .42, .3, .45, c2); box(turret, .62, H + .18, .39, .3, .18, .02, GLASS, 7);
+    } else if (s === "ru72" || old) {
       // tháp tròn đúc: các vòng pháp tuyến mượt
       const N = 32, levels = old ? [[0, .94], [.18, .93], [.38, .87], [.56, .74], [.69, .55], [H + .02, .34]] : [[0, 1], [.2, 1.02], [.42, .98], [.6, .87], [.72, .72], [H + .02, .5]];
       const out = [[0, -1.25], [.75, -1.1], [1.25, -.55], [1.4, .1], [1.15, .85], [.55, 1.4], [0, 1.5], [-.55, 1.4], [-1.15, .85], [-1.4, .1], [-1.25, -.55], [-.75, -1.1]];
@@ -1563,30 +1726,14 @@ const Models = (() => {
         box(turret, 0, .3, -1.35, 1.1, .34, .34, c2);
         Geo.m = 1; Geo.cyl(turret, "z", [.62, .45, 1.2], .19, .24, c2, 16); // đèn hồng ngoại Luna
         Geo.m = 7; Geo.cyl(turret, "z", [.62, .45, 1.33], .15, .03, GLASS, 16);
-      } else if (s === "ru90") {
-        box(turret, 0, .36, -1.55, 2.2, .56, .7, c2);
-        for (let i = -4; i <= 4; i++) box(turret, i * .24, .36, -1.93, .05, .5, .06, STEEL, 2); // lưới chống đạn
-        for (const y of [.14, .58]) rail(turret, [-1.1, y, -1.96], [1.1, y, -1.96]);
-        box(turret, -.55, H + .25, -.2, .34, .36, .34, c2);
-        box(turret, -.55, H + .3, -.02, .24, .22, .03, GLASS, 7);
       } else {
+        Geo.m = 1; Geo.cyl(turret, "z", [-.3, .72, -1.0], .14, 1.9, c2, 14); // ống thông hơi lội nước
+        box(turret, .5, H + .24, .45, .38, .34, .46, c2); box(turret, .5, H + .26, .69, .28, .22, .02, GLASS, 7); // kính Sosna-U
         Geo.m = 1; Geo.cyl(turret, "x", [0, .42, -1.32], .23, 1.9, c2, 16);
         for (const x of [-.6, 0, .6]) box(turret, x, .42, -1.32, .07, .5, .5, STEEL, 2);
         Geo.m = 0; Geo.cyl(turret, "z", [.75, .55, 1.0], .2, .25, c2, 16); // đèn hồng ngoại
         Geo.m = 7; Geo.cyl(turret, "z", [.75, .55, 1.14], .16, .03, GLASS, 16);
       }
-    } else if (s === "ifv") { // tháp nhỏ, ống phóng tên lửa bên hông, khoang chở quân phía sau
-      wedge(turret, 0, .06, H, 1.9, -1.0, .95, 1.5, -.95, .55, c, 1, .06);
-      box(turret, -1.12, .42, -.15, .36, .36, 1.25, c2);
-      Geo.m = 0; Geo.cyl(turret, "z", [-1.12, .42, .49], .12, .03, RUBBER, 12);
-      box(turret, .45, H + .2, .1, .34, .3, .4, c2); box(turret, .45, H + .22, .31, .24, .17, .02, GLASS, 7);
-      box(hull, 0, top + .16, -L / 2 + 1.35, W - .35, .34, 2.4, c, 1, .08);
-      for (const x of [-.62, .62]) box(hull, x, top + .36, -L / 2 + 1.3, .7, .06, 1.0, c2);
-    } else if (s === "spg") { // tháp hộp rất lớn lùi về sau
-      wedge(turret, 0, .06, H, 3.1, -2.6, 1.0, 2.8, -2.55, .45, c, 1, .08);
-      box(turret, 0, .62, -2.72, 2.4, .9, .28, c2, 1, .06);
-      for (const k of [-1, 1]) { box(turret, k * 1.58, .65, -1.2, .06, .8, .8, c3); box(turret, k * 1.58, .65, -.25, .06, .8, .7, c2); }
-      box(turret, -.8, H + .18, .15, .4, .3, .45, c2); box(turret, -.8, H + .2, .39, .28, .18, .02, GLASS, 7);
     } else if (s === "t14") {
       wedge(turret, 0, .06, H, 2.4, -2.0, 1.6, 1.6, -1.7, .7, c, 1, .09);
       box(turret, 0, H + .1, -.4, .9, .2, 1.1, c2);
@@ -1624,11 +1771,21 @@ const Models = (() => {
       for (const [x, w, col] of [[-.9, .7, [.28, .26, .17]], [-.1, .6, c2], [.6, .5, [.22, .24, .16]], [1.12, .34, [.3, .27, .2]]]) box(turret, x, .42, -2.3, w, .44, .5, col, 0, .1);
       box(turret, -.6, H + .18, .1, .42, .36, .5, c2); box(turret, -.6, H + .2, .36, .3, .2, .02, GLASS, 7);
       if (s === "m1a2" || s === "chal") { Geo.m = 1; Geo.cyl(turret, "y", [.6, H + .22, -.2], .2, .42, c2, 16); box(turret, .6, H + .5, -.2, .34, .24, .34, c); box(turret, .6, H + .5, -.02, .24, .15, .02, GLASS, 7); }
-      if (s === "chal") box(turret, .0, .62, 1.7, .9, .42, .5, c);
+      if (s === "chal") {
+        box(turret, .0, .62, 1.7, .9, .42, .5, c);
+        for (const k of [-1, 1]) wedge(turret, k * 1.52, .08, H * .9, .26, -1.6, .75, .1, -1.5, .3, c2);
+        for (const x of [-.72, .72]) { Geo.m = 1; Geo.cyl(hull, "x", [x, 1.55, -L / 2 - .34], .32, 1.2, c2, 18); Geo.m = 2; for (const q of [-.34, .34]) Geo.cyl(hull, "x", [x + q, 1.55, -L / 2 - .34], .335, .05, STEEL, 18); }
+      }
+      if (s === "m1") { rail(turret, [-.2, H, -1.6], [-.2, H + .65, -1.6], .035); box(turret, -.2, H + .68, -1.6, .12, .08, .12, STEEL, 2); box(turret, .62, H + .14, .25, .5, .24, .55, c); }
+      if (s === "m1a2") for (const k of [-1, 1]) { // hệ thống phòng vệ chủ động Trophy
+        box(turret, k * (T.w / 2 + .02), .5, -1.45, .3, .66, .9, c2, 1, .09);
+        box(turret, k * (T.w / 2 + .18), .55, -1.3, .04, .34, .4, STEEL, 2);
+      }
+      if (s === "lec") { Geo.m = 1; Geo.cyl(turret, "y", [.62, H + .36, -.25], .12, .7, c2, 14); box(turret, .62, H + .82, -.25, .36, .28, .36, c); box(turret, .62, H + .83, -.06, .25, .17, .02, GLASS, 7); }
       if (s === "lec") for (const x of [-1.45, 1.45]) for (let i = 0; i < 4; i++) box(turret, x, .5, -1.55 + i * .68, .28, .66, .64, i % 2 ? c2 : c);
     }
     // cửa nóc, kính, súng máy phòng không, ống phóng khói, ăng ten
-    if (s !== "t14") {
+    if (s !== "t14" && s !== "bmp3" && s !== "puma") {
       for (const x of [-.55, .55]) {
         Geo.m = 1; Geo.cyl(turret, "y", [x, H + .07, -.75], .34, .12, c2, 18); Geo.cyl(turret, "y", [x, H + .15, -.75], .24, .05, c3, 16);
         for (let i = -1; i <= 1; i++) box(turret, x + i * .2, H + .1, -.4, .13, .09, .08, GLASS, 7);
@@ -1642,27 +1799,21 @@ const Models = (() => {
       box(turret, k * (T.w / 2 - .15), .52, .25 - i * .19, .14, .08, .1, c2);
       Geo.m = 2; Geo.cyl(turret, "z", [k * (T.w / 2 - .06), .6, .29 - i * .19], .065, .26, STEEL, 10, .075);
     }
-    for (const x of s === "ifv" ? [-.7, .7] : [-.95, .95]) { const az = s === "ifv" ? -.75 : -1.45; Geo.m = 2; Geo.cyl(turret, "y", [x, H + .1, az], .06, .16, STEEL, 8); Geo.cyl(turret, "y", [x, H + 1.0, az], .016, 1.7, RUBBER, 5, .006); }
+    const small = T.w < 2.3;
+    for (const x of small ? [-.62, .62] : [-.95, .95]) { const az = small ? -.75 : -1.45; Geo.m = 2; Geo.cyl(turret, "y", [x, H + .1, az], .06, .16, STEEL, 8); Geo.cyl(turret, "y", [x, H + 1.0, az], .016, 1.7, RUBBER, 5, .006); }
     // tay vịn
-    for (const k of [-1, 1]) if (s !== "ru72" && s !== "ru90" && !old) rail(turret, [k * (T.w / 2 - .42), H + .09, -1.5], [k * (T.w / 2 - .42), H + .09, -.2]);
+    for (const k of [-1, 1]) if (s !== "ru72" && s !== "ru90" && !old && !small) rail(turret, [k * (T.w / 2 - .42), H + .09, -1.5], [k * (T.w / 2 - .42), H + .09, -.2]);
 
     markings(turret, t, s, T);
 
     // ---------- pháo (gốc tại trục tầm) ----------
     const gl = d.gunLen;
-    wedge(gun, 0, -.24, .24, .56, -.15, .5, .46, -.15, .34, c2, 1, .08);
-    Geo.m = 0; Geo.cyl(gun, "z", [0, 0, .62], .2, .4, [.2, .21, .15], 16, .15); // bạt che
+    if (light) { const m = T.h < 1 ? .7 : 1; wedge(gun, 0, -.24 * m, .24 * m, .56 * m, -.15, .5, .46 * m, -.15, .34, c2, 1, .08); }
+    else wedge(gun, 0, -.24, .24, .56, -.15, .5, .46, -.15, .34, c2, 1, .08);
+    if (!light || T.h > 1) { Geo.m = 0; Geo.cyl(gun, "z", [0, 0, .62], .2, .4, [.2, .21, .15], 16, .15); } // bạt che
     Geo.m = 1;
-    if (s === "ifv") { // pháo tự động nòng mảnh
-      Geo.cyl(gun, "z", [0, 0, gl / 2], .055, gl, c2, 12, .045);
-      Geo.cyl(gun, "z", [0, 0, .9], .09, .7, c, 14);
-      Geo.cyl(gun, "z", [0, 0, gl - .1], .08, .2, c2, 12);
-    } else if (s === "spg") { // nòng dài cỡ lớn, loa hãm lùi
-      Geo.cyl(gun, "z", [0, 0, gl / 2], .15, gl, c, 20, .115);
-      Geo.cyl(gun, "z", [0, 0, gl * .55], .19, .7, c2, 20);
-      for (const z of [gl - .45, gl - .12]) Geo.cyl(gun, "z", [0, 0, z], .2, .2, c2, 18);
-      Geo.cyl(gun, "z", [0, 0, gl - .28], .14, .14, c, 18);
-    } else {
+    if (light) lightGun(s, k);
+    else {
     Geo.cyl(gun, "z", [0, 0, gl / 2], old ? .105 : .125, gl, c, 20, old ? .082 : .098);
     if (old) Geo.cyl(gun, "z", [0, 0, gl - .62], .14, .6, c2, 20); // bầu hút khói gần miệng nòng
     else {
@@ -1671,8 +1822,8 @@ const Models = (() => {
     }
     Geo.cyl(gun, "z", [0, 0, gl - .16], old ? .1 : .128, .28, c, 20);
     box(gun, 0, .14, gl - .15, .1, .07, .18, c2);
+      Geo.m = 0; Geo.cyl(gun, "z", [0, 0, gl + .002], .068, .02, [.015, .015, .015], 16);
     }
-    Geo.m = 0; Geo.cyl(gun, "z", [0, 0, gl + .002], s === "ifv" ? .03 : s === "spg" ? .085 : .068, .02, [.015, .015, .015], 16);
 
     return cache[t.id] = { hull: Engine.mesh(hull), turret: Engine.mesh(turret), gun: Engine.mesh(gun), dims: d, camo: camo(t) };
   }
