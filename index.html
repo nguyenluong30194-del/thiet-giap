@@ -4429,11 +4429,24 @@ const HUD = (() => {
       text(`${i + 1} ${a.key} ${p.ammo[i]}`, 20 + i * 90, y0 + 97, on ? "#ffe28a" : "#8c9380", on ? 14 : 12, "left", on);
     });
 
-    // bản đồ nhỏ, hướng bắc (+z) lên trên
+    // bản đồ nhỏ: xe mình ở giữa, hướng đang nhìn luôn quay lên trên
     const m = Math.min(190, H * (window.TOUCH ? .24 : .28)), mx = W - m - 10, my = window.TOUCH ? 8 : H - m - 10;
-    g.globalAlpha = .88; g.drawImage(World.map, mx, my, m, m); g.globalAlpha = 1;
-    g.strokeStyle = "#66734f"; g.lineWidth = 2; g.strokeRect(mx, my, m, m);
-    const mp = (x, z) => [mx + (World.HALF - x) / World.SIZE * m, my + (World.HALF - z) / World.SIZE * m];
+    const R = m / 2, ox = mx + R, oy = my + R, k = m / World.SIZE * 1.4; // k: điểm ảnh trên mỗi mét
+    const look = view.sight ? view.sYaw : view.yaw, cs = Math.cos(look), sn = Math.sin(look);
+    g.save();
+    g.beginPath(); g.arc(ox, oy, R, 0, Math.PI * 2); g.fillStyle = "#1c2416"; g.fill(); g.clip();
+    g.translate(ox, oy); g.rotate(look);
+    g.globalAlpha = .88; g.drawImage(World.map, -(World.HALF - p.x) * k, -(World.HALF - p.z) * k, World.SIZE * k, World.SIZE * k);
+    g.restore();
+    g.strokeStyle = "#66734f"; g.lineWidth = 2; g.beginPath(); g.arc(ox, oy, R, 0, Math.PI * 2); g.stroke();
+    // đổi toạ độ trận địa sang điểm trên bản đồ; vật ở ngoài tầm thì dồn ra viền để vẫn biết hướng
+    const mp = (x, z, edge = true) => {
+      const u = (p.x - x) * k, v = (p.z - z) * k;
+      let a = u * cs - v * sn, b = u * sn + v * cs;
+      const d = Math.hypot(a, b), max = R - 5;
+      if (d > max) { if (!edge) return null; a *= max / d; b *= max / d; }
+      return [ox + a, oy + b];
+    };
     for (const t of S.tanks) {
       const ally = t.team === p.team;
       if (!ally && (S.real || t.spotted <= 0) && !t.dead) continue;
@@ -4442,8 +4455,9 @@ const HUD = (() => {
       g.fillRect(x - 3, y - 3, 6, 6);
     }
     if (!S.real) for (const b of World.buildings) {
-      if (b.gone || b.kind === "house") continue;
-      const [x, y] = mp(b.x, b.z);
+      const q = !b.gone && b.kind !== "house" && mp(b.x, b.z, false);
+      if (!q) continue;
+      const [x, y] = q;
       g.fillStyle = b.kind === "ammo" || b.kind === "fuel" ? "#ff9c2a" : "#d8d2c0";
       g.fillRect(x - 1.5, y - 1.5, 3, 3);
     }
@@ -4461,8 +4475,8 @@ const HUD = (() => {
       const [x, y] = mp(S.markPos[0], S.markPos[1]);
       g.strokeStyle = "#ffb02a"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.stroke();
     }
-    const [px, py] = mp(p.x, p.z), look = view.yaw;
-    g.strokeStyle = "#fff"; g.lineWidth = 1; line(px, py, px - Math.sin(look) * 22, py - Math.cos(look) * 22);
+    g.strokeStyle = "#fff"; g.lineWidth = 1; line(ox, oy, ox, oy - 22); // hướng nhìn
+    text("Bắc", ox + Math.sin(look) * (R - 13), oy - Math.cos(look) * (R - 13) + 4, "#ffe28a", 12, "center", true); // hướng bắc
 
     const allies = S.tanks.filter(t => !t.dead && t.team === p.team).length, foes = S.tanks.filter(t => !t.dead && t.team !== p.team).length;
     if (S.points) {
@@ -4657,16 +4671,20 @@ const HUD = (() => {
   // tự đổi thiết lập thì không còn tính là màn chiến dịch
   for (const k of ["map", "weather", "tod", "task", "size", "diff"]) $(k).addEventListener("change", () => campPick(-1));
   function campResult(win, got) {
-    const i = level();
+    let i = level();
     $("next").classList.add("hidden");
-    if (i < 0 || !win) return "";
+    if (!win) return "";
+    // game nhớ thiết lập nhưng không nhớ màn đã bấm: thiết lập trùng màn nào (độ khó từ mức đó trở lên) thì vẫn tính màn đó
+    if (i < 0) i = LEVELS.findIndex(([, , c]) => ["map", "weather", "tod", "task", "size"].every(k => $(k).value === c[k]) && +$("diff").value >= +c.diff);
+    if (i < 0) return "\nTrận tự chọn: không tính vào chiến dịch (bấm chọn một màn ở mục Chiến dịch rồi mới vào trận).";
     stars[i] = Math.max(stars[i] || 0, got);
     try { localStorage.setItem(CAMP, JSON.stringify(stars)); } catch (e) { /* trình duyệt chặn lưu */ }
     campList();
     campPick(i);
-    if (i + 1 >= LEVELS.length) return "\nBẠN ĐÃ HOÀN THÀNH CHIẾN DỊCH!";
+    const done = `\nĐã ghi thắng màn ${i + 1}: ${LEVELS[i][0]}`;
+    if (i + 1 >= LEVELS.length) return done + "\nBẠN ĐÃ HOÀN THÀNH CHIẾN DỊCH!";
     $("next").classList.remove("hidden");
-    return `\nTiếp theo, màn ${i + 2}: ${LEVELS[i + 1][0]}`;
+    return done + `\nTiếp theo, màn ${i + 2}: ${LEVELS[i + 1][0]}`;
   }
 
   function lock() {
